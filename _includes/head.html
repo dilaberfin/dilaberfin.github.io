@@ -1,0 +1,61 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign s = site.data.site -%}
+{%- comment -%}
+  Sayfa açıklaması: front matter'da `description` varsa o, yoksa sayfanın `intro` metni,
+  o da yoksa dil dosyasındaki varsayılan açıklama kullanılır.
+{%- endcomment -%}
+{%- assign meta_desc = page.description | default: page.intro | default: t.meta.default_description | strip_html | strip -%}
+{%- if page.ref == "home" %}{% assign meta_title = site.title %}{% else %}{% assign meta_title = page.title | append: " · " | append: site.title %}{% endif -%}
+{%- comment -%} Bu sayfanın etkin dillerdeki karşılıkları (hreflang ve dil seçici ile aynı mantık) {%- endcomment -%}
+{%- if page.ref %}{% assign alternates = site.pages | where: "ref", page.ref | where_exp: "p", "site.languages contains p.lang" %}{% else %}{% assign alternates = "" | split: "" %}{% endif -%}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ meta_desc | escape }}">
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if alternates.size > 1 %}
+  {%- for alt in alternates %}
+  <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url | absolute_url }}">
+  {%- if alt.lang == site.default_lang %}
+  <link rel="alternate" hreflang="x-default" href="{{ alt.url | absolute_url }}">
+  {%- endif %}
+  {%- endfor %}
+  {%- endif %}
+  {%- endif %}
+
+  {%- comment -%} Open Graph (sosyal medyada paylaşım önizlemesi) {%- endcomment %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:locale" content="{{ t.meta.og_locale }}">
+  {%- for alt in alternates %}{% if alt.lang != page.lang %}
+  <meta property="og:locale:alternate" content="{{ site.data.i18n[alt.lang].meta.og_locale }}">
+  {%- endif %}{% endfor %}
+  {%- if s.og_image %}
+  <meta property="og:image" content="{{ s.og_image | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.meta.og_image_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- else %}
+  <meta name="twitter:card" content="summary">
+  {%- endif %}
+
+  {%- comment -%} Site ikonu: dosyalar eklenip _data/site.yml'de yolları yazılınca etkinleşir {%- endcomment %}
+  {%- if s.favicon_svg %}
+  <link rel="icon" href="{{ s.favicon_svg | relative_url }}" type="image/svg+xml">
+  {%- endif %}
+  {%- if s.apple_touch_icon %}
+  <link rel="apple-touch-icon" href="{{ s.apple_touch_icon | relative_url }}">
+  {%- endif %}
+  <meta name="theme-color" content="#25282A">
+
+  {%- comment -%} JS çalışacaksa menüyü ilk çizimden önce gizlemek için sınıfı hemen ekle {%- endcomment %}
+  <script>document.documentElement.classList.add('has-js');</script>
+  <link rel="preload" href="{{ '/assets/fonts/montserrat/montserrat-latin-wght.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

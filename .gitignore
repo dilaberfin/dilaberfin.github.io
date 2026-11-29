@@ -1,0 +1,23 @@
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/
+
+# Yerel ayarlar
+.claude/
+.vscode/
+.idea/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Günlükler
+*.log
+
+# Gizli ayarlar (repoya asla girmemeli)
+.env
+.env.*

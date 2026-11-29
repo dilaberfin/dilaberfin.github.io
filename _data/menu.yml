@@ -1,0 +1,30 @@
+# Menü verisi. Aşağıdakiler YER TUTUCU örneklerdir; gerçek ürünlerle değiştirilecek.
+# name / description: dil anahtarlı (tr, en). en boşsa İngilizce sayfada tr gösterilir.
+# price: şubeye göre; null → "Fiyat eklenecek". Sadece rakam yazın (ör. 350), para birimi otomatik eklenir.
+# branches: ürünün bulunduğu şubeler. Bir şubede yoksa listeden çıkarın.
+
+currency: "₺"
+
+categories:
+  - id: kategori-1
+    name: { tr: "[Kategori adı buraya gelecek]", en: null }
+    items:
+      - id: urun-1
+        name: { tr: "[Ürün adı buraya gelecek]", en: null }
+        description: { tr: "[Ürün açıklaması buraya gelecek]", en: null }
+        price: { bulvar: null, terrapark: null }
+        branches: [bulvar, terrapark]
+      - id: urun-2
+        name: { tr: "[Ürün adı buraya gelecek]", en: null }
+        description: { tr: "[Ürün açıklaması buraya gelecek]", en: null }
+        price: { bulvar: null, terrapark: null }
+        branches: [bulvar, terrapark]
+
+  - id: kategori-2
+    name: { tr: "[Kategori adı buraya gelecek]", en: null }
+    items:
+      - id: urun-3
+        name: { tr: "[Ürün adı buraya gelecek]", en: null }
+        description: { tr: "[Ürün açıklaması buraya gelecek]", en: null }
+        price: { bulvar: null, terrapark: null }
+        branches: [bulvar, terrapark]

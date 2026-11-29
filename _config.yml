@@ -1,0 +1,31 @@
+# Kebapname — Jekyll ayarları (GitHub Pages)
+title: Kebapname
+url: "https://dilaberfin.github.io"   # özel alan adı bağlanırsa güncellenecek
+baseurl: ""
+
+# Diller: ilk dil varsayılan (kökte), diğerleri /<dil>/ altında.
+# İngilizce eklenince listeye "en" eklenecek.
+default_lang: tr
+languages: [tr]
+
+permalink: pretty
+
+# GitHub Pages'in desteklediği eklenti: /sitemap.xml üretir.
+# Bir sayfayı haritadan çıkarmak için front matter'a `sitemap: false` yazın.
+plugins:
+  - jekyll-sitemap
+markdown: kramdown
+
+defaults:
+  - scope: { path: "" }
+    values:
+      layout: page
+      lang: tr
+
+exclude:
+  - CLAUDE.md
+  - README.md
+  - LICENSE.txt
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,36 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign social = site.data.site.social -%}
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <section aria-labelledby="footer-branches">
+        <h2 class="site-footer__title" id="footer-branches">{{ t.footer.branches }}</h2>
+        <ul class="site-footer__branches">
+          {%- for b in site.data.branches %}
+          <li>
+            <a href="{{ b.url[page.lang] | relative_url }}">{{ b.name }}</a>
+            {%- if b.phone %}<br><a href="tel:{{ b.phone }}">{{ b.phone }}</a>{% endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+
+      {%- if social.instagram or social.google_maps or social.email %}
+      <section aria-labelledby="footer-social">
+        <h2 class="site-footer__title" id="footer-social">{{ t.footer.follow }}</h2>
+        <ul class="site-footer__social">
+          {%- if social.instagram %}<li><a href="{{ social.instagram }}" rel="noopener">{% include icons/instagram.svg %}<span>Instagram</span></a></li>{% endif %}
+          {%- if social.google_maps %}<li><a href="{{ social.google_maps }}" rel="noopener">{% include icons/map-pin.svg %}<span>Google Maps</span></a></li>{% endif %}
+          {%- if social.email %}<li><a href="mailto:{{ social.email }}">{% include icons/mail.svg %}<span>{{ social.email }}</span></a></li>{% endif %}
+        </ul>
+      </section>
+      {%- endif %}
+    </div>
+
+    <p class="site-footer__legal">
+      &copy; {{ site.time | date: "%Y" }} {{ site.title }}
+      <span aria-hidden="true">·</span>
+      {{ t.footer.credit }} <a href="https://html5up.net" rel="noopener">HTML5 UP</a>
+    </p>
+  </div>
+</footer>

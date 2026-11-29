@@ -1,0 +1,50 @@
+# Arayüz metinleri (Türkçe). en.yml aynı anahtarları içermeli.
+lang_name: Türkçe
+skip_link: İçeriğe geç
+nav_label: Ana menü
+menu_open: Menüyü aç
+menu_close: Menüyü kapat
+nav:
+  home: Ana Sayfa
+  branches: Şubeler
+  menu: Menü
+  about: Hakkında
+  contact: İletişim
+lang_switch_label: Dil
+branch:
+  address: Adres
+  hours: Çalışma saatleri
+  phone: Telefon
+  whatsapp: WhatsApp
+  email: E-posta
+  directions: Yol tarifi
+  details: Şube detayı
+  branch_menu: Bu şubenin menüsü
+  call: Ara
+  info_title: Şube bilgileri
+missing:
+  text: "[Metin buraya gelecek]"
+  address: "[Adres eklenecek]"
+  hours: "[Çalışma saatleri eklenecek]"
+  phone: "[Telefon eklenecek]"
+  price: "Fiyat eklenecek"
+  image: "[Görsel buraya gelecek]"
+  image_alt: "[Görsel açıklaması eklenecek]"
+  branch_summary: "[Şube tanıtım metni buraya gelecek]"
+  branch_heading: "[Şubeye özel başlık buraya gelecek]"
+  branch_body: "[Şubenin atmosferi, oturma alanı, özellikleri gibi metinler buraya gelecek]"
+meta:
+  default_description: "[Site açıklaması (arama motorları için) buraya gelecek]"
+  og_locale: tr_TR
+  og_image_alt: "[Paylaşım görseli açıklaması buraya gelecek]"
+menu:
+  choose_branch: Şube seçin
+  categories: Kategoriler
+footer:
+  branches: Şubelerimiz
+  follow: Bizi takip edin
+  credit: "Tasarım temeli:"
+not_found:
+  title: Sayfa bulunamadı
+  text: Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.
+  back: Ana sayfaya dön

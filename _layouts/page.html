@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<header class="page-header">
+  <div class="container">
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {%- if page.intro %}
+    <p class="page-header__intro"><span class="placeholder">{{ page.intro }}</span></p>
+    {%- endif %}
+  </div>
+</header>
+{{ content }}

@@ -1,0 +1,16 @@
+---
+title: Şubelerimiz
+ref: branches
+lang: tr
+permalink: /subeler/
+intro: "[Şubeler sayfası giriş metni buraya gelecek]"
+---
+<section class="section">
+  <div class="container">
+    <div class="grid grid--2">
+      {%- for b in site.data.branches %}
+      {% include branch-card.html branch=b heading="h2" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+# UI strings (English) — skeleton. Fill in and add "en" to `languages` in _config.yml when ready.
+lang_name: English
+skip_link: Skip to content
+nav_label: Main menu
+menu_open: Open menu
+menu_close: Close menu
+nav:
+  home: Home
+  branches: Branches
+  menu: Menu
+  about: About
+  contact: Contact
+lang_switch_label: Language
+branch:
+  address: Address
+  hours: Opening hours
+  phone: Phone
+  whatsapp: WhatsApp
+  email: Email
+  directions: Directions
+  details: Branch details
+  branch_menu: This branch's menu
+  call: Call
+  info_title: Branch information
+missing:
+  text: "[Text coming soon]"
+  address: "[Address to be added]"
+  hours: "[Opening hours to be added]"
+  phone: "[Phone to be added]"
+  price: "Price to be added"
+  image: "[Image coming soon]"
+  image_alt: "[Image description to be added]"
+  branch_summary: "[Branch introduction coming soon]"
+  branch_heading: "[Branch heading coming soon]"
+  branch_body: "[Text about the branch's atmosphere, seating and features coming soon]"
+meta:
+  default_description: "[Site description (for search engines) coming soon]"
+  og_locale: en_US
+  og_image_alt: "[Share image description coming soon]"
+menu:
+  choose_branch: Choose a branch
+  categories: Categories
+footer:
+  branches: Our branches
+  follow: Follow us
+  credit: "Design based on"
+not_found:
+  title: Page not found
+  text: The page you are looking for may have moved or never existed.
+  back: Back to home

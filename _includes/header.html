@@ -1,0 +1,42 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    {% include logo.html %}
+
+    {%- comment -%} Buton JS yokken CSS ile gizli (menü açık kalır); has-js sınıfı head.html'de eklenir {%- endcomment %}
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+            data-label-open="{{ t.menu_open }}" data-label-close="{{ t.menu_close }}">
+      <span class="nav-toggle__icon" aria-hidden="true">{% include icons/menu.svg %}{% include icons/close.svg %}</span>
+      <span class="nav-toggle__label">{{ t.menu_open }}</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.nav_label }}">
+      <ul class="site-nav__list">
+        {%- for item in site.data.nav %}
+        {%- assign href = item.url[page.lang] %}
+        {%- comment -%} page: tam bu sayfa · true: bu bölümün alt sayfasındasınız (ör. şube detayı) {%- endcomment %}
+        {%- assign current = nil %}
+        {%- if page.ref == item.ref %}{% assign current = "page" %}{% elsif page.section == item.ref %}{% assign current = "true" %}{% endif %}
+        <li>
+          <a href="{{ href | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ t.nav[item.key] }}</a>
+        </li>
+        {%- endfor %}
+      </ul>
+
+      {%- comment -%} Dil seçici: sadece bu sayfanın en az iki etkin dilde karşılığı varsa görünür {%- endcomment %}
+      {%- if page.ref %}
+      {%- assign lang_pages = site.pages | where: "ref", page.ref | where_exp: "p", "site.languages contains p.lang" %}
+      {%- if lang_pages.size > 1 %}
+      <ul class="lang-switch" aria-label="{{ t.lang_switch_label }}">
+        {%- for lang in site.languages %}
+        {%- assign alt = lang_pages | where: "lang", lang | first %}
+        {%- if alt %}
+        <li><a href="{{ alt.url | relative_url }}" hreflang="{{ lang }}" lang="{{ lang }}"{% if lang == page.lang %} aria-current="page"{% endif %}>{{ site.data.i18n[lang].lang_name }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- endif %}
+    </nav>
+  </div>
+</header>

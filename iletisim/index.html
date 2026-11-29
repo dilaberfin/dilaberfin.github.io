@@ -1,0 +1,27 @@
+---
+title: İletişim
+ref: contact
+lang: tr
+permalink: /iletisim/
+intro: "[İletişim sayfası giriş metni buraya gelecek]"
+---
+{%- assign social = site.data.site.social -%}
+<section class="section">
+  <div class="container">
+    <div class="grid grid--2">
+      {%- for b in site.data.branches %}
+      {% include branch-card.html branch=b detail=true heading="h2" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="groups-title">
+  <div class="container container--narrow text-center">
+    <h2 id="groups-title"><span class="placeholder">[Grup ve organizasyon talepleri başlığı]</span></h2>
+    <p><span class="placeholder">[Grup/organizasyon talepleri için nasıl ulaşılacağı buraya gelecek]</span></p>
+    {%- if social.email %}
+    <p><a class="btn" href="mailto:{{ social.email }}">{{ social.email }}</a></p>
+    {%- endif %}
+  </div>
+</section>

@@ -1,0 +1,63 @@
+{%- comment -%}
+  Şube kartı. Kullanım: {% include branch-card.html branch=b detail=true %}
+  detail=true → adres, saat ve iletişim butonlarını gösterir.
+  heading → başlık seviyesi (varsayılan h3).
+  title → başlık metni (varsayılan şube adı; detay sayfasında "Şube bilgileri").
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign b = include.branch -%}
+{%- assign h = include.heading | default: "h3" -%}
+{%- assign lang = page.lang -%}
+{%- assign menu_nav = site.data.nav | where: "ref", "menu" | first -%}
+<article class="card branch-card" id="sube-{{ b.id }}">
+  <div class="card__media">
+    {%- if b.image %}
+    <img src="{{ b.image | relative_url }}" alt="{{ b.image_alt[lang] | default: b.image_alt.tr | default: t.missing.image_alt }}" loading="lazy" width="800" height="500">
+    {%- else %}
+    <div class="media-placeholder" role="img" aria-label="{{ t.missing.image_alt }}"><span>{{ t.missing.image }}</span></div>
+    {%- endif %}
+  </div>
+  <div class="card__body">
+    <{{ h }} class="card__title">{{ include.title | default: b.name }}</{{ h }}>
+    <p>
+      {%- assign summary = b.summary[lang] | default: b.summary.tr -%}
+      {%- if summary %}{{ summary }}{% else %}<span class="placeholder">{{ t.missing.branch_summary }}</span>{% endif -%}
+    </p>
+
+    {%- if include.detail %}
+    <dl class="branch-info">
+      <div>
+        <dt>{% include icons/map-pin.svg %}{{ t.branch.address }}</dt>
+        {%- assign address = b.address[lang] | default: b.address.tr %}
+        <dd>{% if address %}{{ address }}{% else %}<span class="placeholder">{{ t.missing.address }}</span>{% endif %}</dd>
+      </div>
+      <div>
+        <dt>{% include icons/clock.svg %}{{ t.branch.hours }}</dt>
+        {%- assign hours = b.hours[lang] | default: b.hours.tr %}
+        <dd>
+          {%- if hours and hours.size > 0 -%}
+          {%- for line in hours %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor -%}
+          {%- else -%}<span class="placeholder">{{ t.missing.hours }}</span>{%- endif -%}
+        </dd>
+      </div>
+      <div>
+        <dt>{% include icons/phone.svg %}{{ t.branch.phone }}</dt>
+        <dd>{% if b.phone %}<a href="tel:{{ b.phone }}">{{ b.phone }}</a>{% else %}<span class="placeholder">{{ t.missing.phone }}</span>{% endif %}</dd>
+      </div>
+    </dl>
+    {%- endif %}
+
+    <ul class="button-row">
+      {%- if include.detail %}
+        {%- if b.phone %}<li><a class="btn" href="tel:{{ b.phone }}">{% include icons/phone.svg %}{{ t.branch.call }}</a></li>{% endif %}
+        {%- if b.whatsapp %}{% assign wa = b.whatsapp | remove: "+" | remove: " " %}<li><a class="btn btn--outline" href="https://wa.me/{{ wa }}" rel="noopener">{% include icons/message.svg %}{{ t.branch.whatsapp }}</a></li>{% endif %}
+        {%- if b.maps_url %}<li><a class="btn btn--outline" href="{{ b.maps_url }}" rel="noopener">{% include icons/map-pin.svg %}{{ t.branch.directions }}</a></li>{% endif %}
+        {%- if b.email %}<li><a class="btn btn--outline" href="mailto:{{ b.email }}">{% include icons/mail.svg %}{{ t.branch.email }}</a></li>{% endif %}
+      {%- endif %}
+      {%- unless include.hide_detail_link %}
+      <li><a class="btn{% if include.detail %} btn--outline{% endif %}" href="{{ b.url[page.lang] | relative_url }}">{{ t.branch.details }}<span class="visually-hidden">: {{ b.name }}</span></a></li>
+      {%- endunless %}
+      <li><a class="btn btn--outline" href="{{ menu_nav.url[page.lang] | relative_url }}#{{ b.id }}">{{ t.branch.branch_menu }}<span class="visually-hidden">: {{ b.name }}</span></a></li>
+    </ul>
+  </div>
+</article>

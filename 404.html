@@ -1,0 +1,15 @@
+---
+title: Sayfa bulunamadı
+ref: not-found
+lang: tr
+permalink: /404.html
+noindex: true    # arama motorlarına gösterilmez, canonical yok
+sitemap: false   # site haritasına girmez
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+<section class="section">
+  <div class="container container--narrow text-center">
+    <p>{{ t.not_found.text }}</p>
+    <p><a class="btn" href="{{ '/' | relative_url }}">{{ t.not_found.back }}</a></p>
+  </div>
+</section>

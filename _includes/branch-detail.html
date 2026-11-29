@@ -1,0 +1,12 @@
+{%- comment -%} Şube detay sayfası gövdesi. Sayfanın front matter'ında branch_id olmalı. {%- endcomment -%}
+{%- assign b = site.data.branches | where: "id", page.branch_id | first -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+<section class="section">
+  <div class="container branch-detail">
+    {% include branch-card.html branch=b detail=true heading="h2" hide_detail_link=true title=t.branch.info_title %}
+    <div class="prose">
+      <h2><span class="placeholder">{{ t.missing.branch_heading }}</span></h2>
+      <p><span class="placeholder">{{ t.missing.branch_body }}</span></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+title: Menü
+ref: menu
+lang: tr
+permalink: /menu/
+intro: "[Menü sayfası giriş metni buraya gelecek]"
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- comment -%}
+  JS kapalıyken: iki şube menüsü alt alta görünür, üstteki linklerle atlanır.
+  JS açıkken (site.js): linkler sekmeye dönüşür, sadece seçili şube görünür. #bulvar / #terrapark ile açılır.
+{%- endcomment -%}
+<section class="section">
+  <div class="container container--narrow">
+    <nav class="branch-tabs" aria-label="{{ t.menu.choose_branch }}" data-tabs>
+      <ul class="branch-tabs__list">
+        {%- for b in site.data.branches %}
+        <li><a class="branch-tabs__tab" href="#{{ b.id }}" data-tab="{{ b.id }}">{{ b.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    {%- for b in site.data.branches %}
+    <section class="menu-panel" id="{{ b.id }}" aria-labelledby="{{ b.id }}-menu-title" data-panel="{{ b.id }}" tabindex="-1">
+      <h2 class="menu-panel__title" id="{{ b.id }}-menu-title">{{ b.name }}</h2>
+      {% include menu-list.html branch=b.id %}
+    </section>
+    {%- endfor %}
+  </div>
+</section>

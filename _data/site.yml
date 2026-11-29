@@ -1,0 +1,18 @@
+# Logo: dosyayı assets/images/logo/ altına koyup yolunu yazın (ör. /assets/images/logo/kebapname.svg).
+# Boş (null) kalırsa header'da "Kebapname" yazısı görünür.
+logo: null
+
+# Paylaşım görseli (Open Graph): 1200×630 px JPG, assets/images/og/ altına.
+# Örnek: /assets/images/og/kebapname-paylasim.jpg — boşken paylaşımda görsel olmaz.
+og_image: null
+
+# Site ikonu (favicon): dosyaları koyup yollarını yazın. Ayrıntı README.md'de.
+favicon_svg: null        # örn. /assets/images/favicon/favicon.svg
+apple_touch_icon: null   # örn. /assets/images/favicon/apple-touch-icon.png (180×180)
+# Not: /favicon.ico (32×32) repo köküne konursa tarayıcılar onu kendiliğinden bulur.
+
+# Sosyal hesaplar: boş olanlar sitede gösterilmez.
+social:
+  instagram: null     # ör. https://www.instagram.com/...
+  google_maps: null   # Google İşletme profili linki
+  email: null         # genel iletişim e-postası

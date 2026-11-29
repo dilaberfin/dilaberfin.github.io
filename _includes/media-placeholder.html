@@ -1,0 +1,3 @@
+{%- comment -%} Görsel gelene kadar işaretli kutu. Kullanım: {% include media-placeholder.html ratio="wide" %} {%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+<div class="media-placeholder{% if include.ratio %} media-placeholder--{{ include.ratio }}{% endif %}" role="img" aria-label="{{ t.missing.image_alt }}"><span>{{ include.label | default: t.missing.image }}</span></div>

@@ -1,0 +1,12 @@
+{%- comment -%}
+  LOGO — tek yer. _data/site.yml içindeki `logo` doluysa görsel, boşsa metin logosu gösterilir.
+{%- endcomment -%}
+{%- assign home_url = "/" -%}
+{%- if page.lang != site.default_lang %}{% assign home_url = "/" | append: page.lang | append: "/" %}{% endif -%}
+<a class="logo" href="{{ home_url | relative_url }}">
+  {%- if site.data.site.logo -%}
+  <img src="{{ site.data.site.logo | relative_url }}" alt="{{ site.title }}" width="160" height="48">
+  {%- else -%}
+  <span class="logo__text">{{ site.title }}</span>
+  {%- endif -%}
+</a>

@@ -1,0 +1,89 @@
+# Kebapname web sitesi
+
+Kebapname restoranını tanıtan statik site. İki şube var: **Kebapname Bulvar** ve **Kebapname Terrapark**.
+GitHub Pages'te `dilaberfin.github.io` reposundan yayınlanır. Başlangıç noktası HTML5 UP'ın "Twenty" şablonu (CC BY 3.0).
+
+## Temel kurallar
+- **Bilgi uydurma.** Adres, telefon, saat, fiyat, e-posta, sosyal hesap, şube özellikleri gibi gerçek bilgiler kullanıcıdan gelmeden yazılmaz. Eksik her yere net bir yer tutucu konur: `[... buraya gelecek]`. Veri dosyalarında eksik değer `null` olur ve şablon bunu "[… eklenecek]" diye gösterir. Tüm yer tutucular `grep -rn "buraya gelecek\|eklenecek" --include=*.html --include=*.yml .` ile bulunur.
+- Site dili Türkçe. İngilizce sonradan eklenecek; arayüz metinleri sabit yazılmaz, `_data/i18n/<dil>.yml` dosyasından okunur.
+- Dış servise bağlanma (form servisi, harita iframe'i, analitik, CDN, Google Fonts) yok. Gerekirse önce kullanıcıya sorulur.
+- Commit ve push sadece kullanıcı isteyince yapılır. GitHub Pages `main` dalından yayınlanır.
+- HTML5 UP atfı footer'da küçük bir satır olarak kalır (lisans gereği). `LICENSE.txt` silinmez.
+
+## Teknik yapı
+- **Jekyll** (GitHub Pages'in yerleşik derleyicisi). Eklenti yok, build workflow'u yok; push sonrası GitHub derler.
+- Ortak parçalar: `_layouts/` (default, page), `_includes/` (head, header, footer, logo, branch-card, menu-list, placeholder, icons/).
+- Veriler: `_data/site.yml` (logo, sosyal hesaplar), `_data/branches.yml` (şube bilgileri), `_data/menu.yml` (menü), `_data/i18n/tr.yml` + `en.yml` (arayüz metinleri).
+- CSS: tek dosya `assets/css/main.css`, CSS değişkenleriyle (Sass yok). JS: `assets/js/site.js`, saf JavaScript (jQuery yok). Site JS kapalıyken de çalışmalı.
+- İkonlar satır içi SVG (`_includes/icons/`). Font Awesome yok.
+- Şablonlarda (`_includes/`, `_layouts/`) sabit metin yazılmaz; tüm metinler `_data/i18n/<dil>.yml` dosyasından gelir. Sayfa gövdeleri her dilin kendi sayfa dosyasındadır.
+- SEO: `head.html` her sayfaya açıklama (`description` → `intro` → `meta.default_description`), Open Graph etiketleri ve iki dil varsa `hreflang` + `x-default` ekler. Paylaşım görseli ve favicon yolları `_data/site.yml` içinde (README'de tablo). `noindex: true` olan sayfada canonical yazılmaz (404). `sitemap.xml` `jekyll-sitemap` ile üretilir, `robots.txt` repo kökünde.
+- Menüde `aria-current="page"` tam o sayfa, `aria-current="true"` o bölümün alt sayfası (front matter'da `section:`).
+- Fontlar siteye gömülü: `assets/fonts/`. Dış font isteği yok. Montserrat ve EB Garamond değişken (variable) `woff2` dosyaları Fontsource'tan (`@fontsource-variable/*@5.3.0`) alındı, lisans SIL OFL 1.1 (her klasörde `OFL.txt`). Her font için iki dosya var: `latin` (ç, ö, ü, ı) ve `latin-ext` (ğ, ş, İ, ₺). `@font-face` tanımları `unicode-range` ile `main.css` başında.
+- Sabon gelince: web lisanslı `woff2` dosyasını `assets/fonts/sabon/` altına koy ve `main.css`'in font bölümüne `font-family: "Sabon"` için `@font-face` ekle. `--font-serif` zaten önce Sabon'u dener; EB Garamond dosyaları o zaman silinebilir.
+
+### Sayfalar ve URL'ler
+| Sayfa | Dosya | URL |
+|---|---|---|
+| Ana sayfa | `index.html` | `/` |
+| Şubeler | `subeler/index.html` | `/subeler/` |
+| Şube detay | `subeler/bulvar.html`, `subeler/terrapark.html` | `/subeler/bulvar/`, `/subeler/terrapark/` |
+| Menü | `menu/index.html` | `/menu/` (şube sekmeleri: `#bulvar`, `#terrapark`) |
+| Hakkında | `hakkinda/index.html` | `/hakkinda/` |
+| İletişim | `iletisim/index.html` | `/iletisim/` |
+| 404 | `404.html` | — |
+
+Her sayfanın front matter'ında `lang` (`tr`), `ref` (dilden bağımsız sayfa kimliği, ör. `home`, `menu`) ve `title` bulunur.
+
+### Dil (i18n) mimarisi
+- Türkçe kökte (`/`), İngilizce `/en/` altında olacak (`/en/`, `/en/branches/`, `/en/menu/`…).
+- Yeni dil eklemek için:
+  1. `_data/i18n/en.yml` dosyasını `tr.yml` ile aynı anahtarlarla doldur.
+  2. Her Türkçe sayfanın İngilizce kopyasını `en/` altında oluştur, `lang: en` ve **aynı `ref`** değerini ver.
+  3. `_config.yml` içindeki `languages` listesine `en` ekle. Dil değiştirici ve `hreflang` linkleri aynı `ref` değerine sahip sayfayı otomatik bulur.
+  4. `_data/menu.yml` ve `_data/branches.yml` içindeki `en:` alanlarını doldur.
+
+### Logo
+Logo tek yerde: `_includes/logo.html`. `_data/site.yml` içindeki `logo` boşsa logo yerine "Kebapname" kelimesi serif fontla yazılır. Logo gelince dosyayı (tercihen SVG) `assets/images/logo/` klasörüne koy ve yolunu `site.yml`'e yaz.
+
+### Menü verisi
+`_data/menu.yml`: kategoriler, ürünler. Her ürünün metni dil anahtarlıdır (`name.tr`, `name.en`). Fiyatlar şubeye göre girilir (`price.bulvar`, `price.terrapark`, boşsa "Fiyat eklenecek"). Ürünün hangi şubelerde olduğu `branches` listesindedir. İki şubenin menüsü aynıysa menü sayfası şube seçiciyi göstermez.
+
+## Tasarım sistemi
+- Ton: sıcak, Anadolu esintili, gelenekten moderne; sade, şık, erişilebilir.
+- Renkler (Pantone kodlarının yaklaşık ekran karşılıkları; resmi değerler gelince güncellenecek):
+  - `--c-rust` 7599 C `#843F26`: birincil, buton ve link
+  - `--c-cream` 9225 C `#EFE3D0`: zemin
+  - `--c-ink` 426 C `#25282A`: metin, koyu bölümler
+  - `--c-gold` 874 C `#8B6F47`: sadece dekor ve büyük başlıklar (krem üstünde kontrastı ~3.5:1, normal metinde kullanılmaz)
+- Fontlar: başlıklarda Sabon (lisanslı dosya henüz yok, geçici yedek EB Garamond), gövde ve arayüzde Montserrat. `--font-serif: "Sabon", "EB Garamond", Georgia, serif;`
+- Boşluk ölçeği 4px tabanlı (`--space-*`). Kapsayıcı en fazla 1200px.
+
+## Erişilebilirlik ve mobil (zorunlu)
+- WCAG AA renk kontrastı. `user-scalable=no` yok. `<html lang>` her sayfada doğru.
+- "İçeriğe geç" bağlantısı, her sayfada tek `h1`, seviye atlamayan başlıklar.
+- Görünür klavye odağı (`:focus-visible`); `outline: 0` yasak.
+- Menü klavyeyle çalışır, aktif sayfada `aria-current="page"`. Mobil menü butonu gerçek `<button>`, `aria-expanded` ve `aria-controls` ile, Esc ile kapanır.
+- Anlamlı `alt` metinleri; dekor görsellerde `alt=""`.
+- `prefers-reduced-motion` desteklenir. Dokunma hedefleri en az 44×44px.
+- Form eklenirse görünür `<label>` ve doğru input tipleri.
+
+## Yerel önizleme
+GitHub Pages Ruby 3.3 kullanır; yerelde de Ruby 3.3 kullanın (Ruby 4.x `github-pages` ile uyumlu değil). macOS'un kendi Ruby'si (2.6) çok eski.
+
+1. Ruby 3.3'ü kurun (macOS, Homebrew ile):
+```bash
+brew install ruby@3.3
+```
+2. Ruby 3.3'ü PATH'e ekleyin: Homebrew kurulum sonunda gereken satırı gösterir (Apple Silicon'da genellikle `export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"`). Bu satırı kabuk ayar dosyanıza ekleyip yeni bir Terminal açın; `ruby -v` 3.3.x göstermeli.
+3. Proje klasöründe paketleri kurun:
+```bash
+bundle install
+```
+4. Önizlemeyi başlatın:
+```bash
+bundle exec jekyll serve --livereload
+```
+Site `http://localhost:4000` adresinde açılır; dosya kaydedilince sayfa kendini yeniler. Durdurmak için Ctrl+C.
+
+`Gemfile`, GitHub Pages'in sürümüne sabittir: `github-pages = 232` (Jekyll 3.10.0). GitHub sürümü yükseltirse (https://pages.github.com/versions/) numarayı güncelleyip `bundle update github-pages` çalıştırın. "To use retry middleware with Faraday…" uyarısı zararsızdır.

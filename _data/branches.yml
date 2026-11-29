@@ -1,0 +1,29 @@
+# Şube bilgileri. GERÇEK BİLGİ GELENE KADAR null KALIR — uydurma değer yazmayın.
+# phone ve whatsapp: uluslararası biçimde, boşluksuz (ör. +905xxxxxxxxx).
+# hours: her satır bir metin, ör. "Pazartesi–Cuma 11:00–23:00".
+
+- id: bulvar
+  name: Kebapname Bulvar
+  url: { tr: /subeler/bulvar/, en: /en/branches/bulvar/ }
+  summary: { tr: null, en: null }
+  address: { tr: null, en: null }
+  phone: null
+  whatsapp: null
+  email: null
+  maps_url: null
+  hours: { tr: [], en: [] }
+  image: null
+  image_alt: { tr: null, en: null }
+
+- id: terrapark
+  name: Kebapname Terrapark
+  url: { tr: /subeler/terrapark/, en: /en/branches/terrapark/ }
+  summary: { tr: null, en: null }
+  address: { tr: null, en: null }
+  phone: null
+  whatsapp: null
+  email: null
+  maps_url: null
+  hours: { tr: [], en: [] }
+  image: null
+  image_alt: { tr: null, en: null }
