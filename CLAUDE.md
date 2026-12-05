@@ -44,7 +44,7 @@ Her sayfanın front matter'ında `lang` (`tr`), `ref` (dilden bağımsız sayfa 
   4. `_data/menu.yml` ve `_data/branches.yml` içindeki `en:` alanlarını doldur.
 
 ### Logo
-Logo tek yerde: `_includes/logo.html`. `_data/site.yml` içindeki `logo` boşsa logo yerine "Kebapname" kelimesi serif fontla yazılır. Logo gelince dosyayı (tercihen SVG) `assets/images/logo/` klasörüne koy ve yolunu `site.yml`'e yaz.
+Logo dosyaları `assets/images/logo/`, yolları `_data/site.yml` → `logo.header` / `logo.footer` / `logo.mark`. Header linki `_includes/logo.html` (adı: `logo_home`, "Kebapname, ana sayfa"); footer ve banner logoları dekoratif (`alt=""`). Zemin koyu olduğu için krem varyantlar kullanılır; logo eğilmez, kırpılmaz, rengi değiştirilmez. Orijinal 26 SVG `KEBAPNAME LOGOLAR-SVG/` klasöründe yerelde durur, repoya girmez. Ayrıntılı tablo README'de.
 
 ### Menü verisi
 `_data/menu.yml`: kategoriler, ürünler. Her ürünün metni dil anahtarlıdır (`name.tr`, `name.en`). Fiyatlar şubeye göre girilir (`price.bulvar`, `price.terrapark`, boşsa "Fiyat eklenecek"). Ürünün hangi şubelerde olduğu `branches` listesindedir. İki şubenin menüsü aynıysa menü sayfası şube seçiciyi göstermez.

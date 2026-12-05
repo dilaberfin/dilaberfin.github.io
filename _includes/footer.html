@@ -3,6 +3,13 @@
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
+      {%- assign footer_logo = site.data.site.logo.footer %}
+      {%- if footer_logo.src %}
+      {%- comment -%} Dekoratif tekrar: isim header'daki logo linkinde zaten okunuyor {%- endcomment %}
+      <div class="site-footer__brand">
+        <img src="{{ footer_logo.src | relative_url }}" alt="" width="{{ footer_logo.width }}" height="{{ footer_logo.height }}" loading="lazy">
+      </div>
+      {%- endif %}
       <section aria-labelledby="footer-branches">
         <h2 class="site-footer__title" id="footer-branches">{{ t.footer.branches }}</h2>
         <ul class="site-footer__branches">

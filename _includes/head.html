@@ -47,6 +47,15 @@
   {%- endif %}
 
   {%- comment -%} Site ikonu: dosyalar eklenip _data/site.yml'de yolları yazılınca etkinleşir {%- endcomment %}
+  {%- if s.favicon_ico %}
+  <link rel="icon" href="{{ s.favicon_ico | relative_url }}" sizes="16x16 32x32">
+  {%- endif %}
+  {%- if s.favicon_png_32 %}
+  <link rel="icon" href="{{ s.favicon_png_32 | relative_url }}" type="image/png" sizes="32x32">
+  {%- endif %}
+  {%- if s.favicon_png_16 %}
+  <link rel="icon" href="{{ s.favicon_png_16 | relative_url }}" type="image/png" sizes="16x16">
+  {%- endif %}
   {%- if s.favicon_svg %}
   <link rel="icon" href="{{ s.favicon_svg | relative_url }}" type="image/svg+xml">
   {%- endif %}

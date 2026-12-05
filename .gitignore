@@ -6,6 +6,9 @@ _site/
 vendor/
 .bundle/
 
+# Orijinal logo arşivi (sadece yerelde; sitede assets/images/logo/ içindeki temizlenmiş kopyalar kullanılır)
+KEBAPNAME LOGOLAR-SVG/
+
 # Yerel ayarlar
 .claude/
 .vscode/

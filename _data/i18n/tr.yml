@@ -1,6 +1,7 @@
 # Arayüz metinleri (Türkçe). en.yml aynı anahtarları içermeli.
 lang_name: Türkçe
 skip_link: İçeriğe geç
+logo_home: "Kebapname, ana sayfa"
 nav_label: Ana menü
 menu_open: Menüyü aç
 menu_close: Menüyü kapat
@@ -36,7 +37,7 @@ missing:
 meta:
   default_description: "[Site açıklaması (arama motorları için) buraya gelecek]"
   og_locale: tr_TR
-  og_image_alt: "[Paylaşım görseli açıklaması buraya gelecek]"
+  og_image_alt: "Kebapname logosu, altında Bulvar ve Terrapark şube adları"
 menu:
   choose_branch: Şube seçin
   categories: Kategoriler

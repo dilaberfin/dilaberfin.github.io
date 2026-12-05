@@ -135,7 +135,8 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 .logo { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .logo:hover { color: inherit; }
 .logo__text { font-family: var(--font-serif); font-size: 1.625rem; font-weight: 600; letter-spacing: 0.02em; }
-.logo img { max-height: 3rem; width: auto; }
+/* Logo: oran korunur (yükseklik otomatik). 320px ekranda "Menüyü aç" butonuyla aynı satıra sığar. */
+.logo img { width: clamp(8.5rem, 30vw, 14.1875rem); height: auto; }
 
 .site-nav__list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 .site-nav a {
@@ -170,6 +171,16 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
   .has-js .site-nav__list { flex-direction: column; gap: 0; }
   .has-js .site-nav a { width: 100%; font-size: 1rem; }
   .site-header__inner { flex-wrap: wrap; }
+  /* JS varken logo ve buton hep aynı satırda; buton genişliği "aç/kapat" yazısıyla değişmez */
+  .has-js .site-header__inner { flex-wrap: nowrap; }
+  .has-js .nav-toggle { flex-shrink: 0; justify-content: center; min-width: 10rem; }
+}
+/* Çok dar ekranlarda (360px altı) buton sadece ikon; yazı ekran okuyucu için kalır */
+@media (max-width: 22.49em) {
+  .has-js .nav-toggle { min-width: 44px; padding: 0 var(--space-2); }
+  .has-js .nav-toggle__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
 }
 @media (min-width: 52em) {
   .nav-toggle { display: none !important; }
@@ -275,6 +286,7 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
     linear-gradient(160deg, #2E3133, var(--c-ink) 60%, #3A2219);
 }
 .banner__inner { max-width: 52rem; }
+.banner__mark { width: 4.5rem; height: auto; margin-bottom: var(--space-5); }
 .banner__title { font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem); color: var(--c-cream-light); }
 .banner__lead { font-size: var(--fs-lg); color: var(--c-cream); }
 
@@ -297,7 +309,8 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 .site-footer a { color: var(--c-cream); }
 .site-footer a:hover { color: #fff; }
 .site-footer__grid { display: grid; gap: var(--space-7); }
-@media (min-width: 48em) { .site-footer__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 48em) { .site-footer__grid { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
+.site-footer__brand img { width: 7.5rem; height: auto; }
 .site-footer__title { font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-gold-light); }
 .site-footer__branches { display: grid; gap: 0; }
 /* Dokunma alanı 44px: padding ile büyütüldü (görünür boşluk ~aynı kaldı) */

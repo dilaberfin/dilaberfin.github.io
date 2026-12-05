@@ -9,17 +9,26 @@ Kebapname Bulvar ve Kebapname Terrapark şubelerini tanıtan web sitesi. GitHub 
 
 Yerel önizleme ve proje kuralları için `CLAUDE.md` dosyasına bakın.
 
-## Görseller: nereye, hangi isimle?
+## Logo ve görseller
 
-Görseller hazır olunca dosyayı ilgili klasöre koyun, sonra `_data/site.yml` içindeki satıra yolunu yazın. Satır boş (`null`) kaldıkça site o görseli kullanmaz.
+Sitede kullanılan dosyalar ve `_data/site.yml` içindeki karşılıkları:
 
-| Görsel | Klasör ve dosya adı | Ölçü | `_data/site.yml` satırı |
-|---|---|---|---|
-| Logo | `assets/images/logo/kebapname.svg` (SVG tercih, yoksa PNG) | — | `logo: /assets/images/logo/kebapname.svg` |
-| Paylaşım görseli (WhatsApp, Instagram, Facebook önizlemesi) | `assets/images/og/kebapname-paylasim.jpg` | 1200×630 px, 300 KB altı | `og_image: /assets/images/og/kebapname-paylasim.jpg` |
-| Site ikonu (tarayıcı sekmesi) | `assets/images/favicon/favicon.svg` | kare | `favicon_svg: /assets/images/favicon/favicon.svg` |
-| Site ikonu (eski tarayıcılar) | repo kökünde `favicon.ico` | 32×32 px | satır gerekmez, tarayıcı kendisi bulur |
-| iPhone ana ekran ikonu | `assets/images/favicon/apple-touch-icon.png` | 180×180 px | `apple_touch_icon: /assets/images/favicon/apple-touch-icon.png` |
+| Görsel | Dosya | Ölçü | Nerede | `_data/site.yml` |
+|---|---|---|---|---|
+| Logo, yatay yazı (krem) | `assets/images/logo/kebapname-yazi-krem.svg` | SVG | Header (ana sayfa linki) | `logo.header` |
+| Logo, dikey: simge + yazı (krem) | `assets/images/logo/kebapname-dikey-krem.svg` | SVG | Footer (dekoratif) | `logo.footer` |
+| Logo, sadece simge (krem, altın baklava) | `assets/images/logo/kebapname-simge-krem.svg` | SVG | Ana sayfa banner'ı (dekoratif) | `logo.mark` |
+| Paylaşım görseli | `assets/images/og/kebapname-paylasim.jpg` | 1200×630 px | WhatsApp, Instagram, Facebook önizlemesi | `og_image` |
+| Site ikonu (modern tarayıcılar) | `assets/images/favicon/favicon.svg` | kare | Tarayıcı sekmesi | `favicon_svg` |
+| Site ikonu PNG | `assets/images/favicon/favicon-32.png`, `favicon-16.png` | 32×32, 16×16 px | Tarayıcı sekmesi | `favicon_png_32`, `favicon_png_16` |
+| Site ikonu (eski tarayıcılar) | repo kökünde `favicon.ico` | 16 + 32 px | Tarayıcı sekmesi | `favicon_ico` |
+| iPhone ana ekran ikonu | `assets/images/favicon/apple-touch-icon.png` | 180×180 px | Ana ekrana ekleme | `apple_touch_icon` |
+
+- Header, footer ve banner koyu zeminli olduğu için logonun **krem** sürümleri kullanılır. Kırmızı yazılı sürümler koyu zeminde okunmaz (kontrast 2.5:1), sadece açık zeminde kullanın.
+- Logo SVG'leri tasarımcının dosyalarından (15, 20, 22 numaralı varyantlar) kopyalandı: boş A4 kenar boşlukları kırpıldı, program etiketleri silindi; çizimler ve renkler aynen korundu.
+- Site ikonları simgenin 07 numaralı varyantından (koyu zemin, krem simge, altın baklava) üretildi. Paylaşım görselinde 24 numaralı dikey logo kullanıldı.
+- Orijinal logo klasörü (`KEBAPNAME LOGOLAR-SVG/`) sadece yerelde durur; `.gitignore` ve `_config.yml` ile repo ve site dışında tutulur.
+- Logoyu değiştirmek için yeni SVG'yi `assets/images/logo/` altına koyup `_data/site.yml`'deki yolu ve `width`/`height` oranını güncelleyin.
 
 Paylaşım görselinin açıklaması (ekran okuyucular için) `_data/i18n/tr.yml` içinde `meta.og_image_alt` satırındadır.
 

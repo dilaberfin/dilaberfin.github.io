@@ -1,6 +1,7 @@
 # UI strings (English) — skeleton. Fill in and add "en" to `languages` in _config.yml when ready.
 lang_name: English
 skip_link: Skip to content
+logo_home: "Kebapname, home page"
 nav_label: Main menu
 menu_open: Open menu
 menu_close: Close menu
@@ -36,7 +37,7 @@ missing:
 meta:
   default_description: "[Site description (for search engines) coming soon]"
   og_locale: en_US
-  og_image_alt: "[Share image description coming soon]"
+  og_image_alt: "Kebapname logo with the Bulvar and Terrapark branch names"
 menu:
   choose_branch: Choose a branch
   categories: Categories

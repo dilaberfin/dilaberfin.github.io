@@ -1,15 +1,20 @@
-# Logo: dosyayı assets/images/logo/ altına koyup yolunu yazın (ör. /assets/images/logo/kebapname.svg).
-# Boş (null) kalırsa header'da "Kebapname" yazısı görünür.
-logo: null
+# Logo varyantları (assets/images/logo/). Header, footer ve banner koyu zeminli olduğu için krem sürümler kullanılır.
+# Bir satır boş (null) kalırsa: header'da "Kebapname" yazısı görünür, footer ve banner'da logo gösterilmez.
+# width/height: logonun en-boy oranını koruyan ölçüler (piksel); görünen boyut CSS'te ayarlanır.
+logo:
+  header: { src: /assets/images/logo/kebapname-yazi-krem.svg,  width: 224, height: 26 }   # yatay yazı (15)
+  footer: { src: /assets/images/logo/kebapname-dikey-krem.svg, width: 120, height: 102 }  # dikey: simge + yazı (22)
+  mark:   { src: /assets/images/logo/kebapname-simge-krem.svg, width: 72,  height: 45 }   # sadece simge (20)
 
-# Paylaşım görseli (Open Graph): 1200×630 px JPG, assets/images/og/ altına.
-# Örnek: /assets/images/og/kebapname-paylasim.jpg — boşken paylaşımda görsel olmaz.
-og_image: null
+# Paylaşım görseli (Open Graph): 1200×630 px JPG.
+og_image: /assets/images/og/kebapname-paylasim.jpg
 
-# Site ikonu (favicon): dosyaları koyup yollarını yazın. Ayrıntı README.md'de.
-favicon_svg: null        # örn. /assets/images/favicon/favicon.svg
-apple_touch_icon: null   # örn. /assets/images/favicon/apple-touch-icon.png (180×180)
-# Not: /favicon.ico (32×32) repo köküne konursa tarayıcılar onu kendiliğinden bulur.
+# Site ikonları. /favicon.ico (16+32 px) repo kökünde; tarayıcılar onu kendiliğinden de bulur.
+favicon_ico: /favicon.ico
+favicon_svg: /assets/images/favicon/favicon.svg
+favicon_png_32: /assets/images/favicon/favicon-32.png
+favicon_png_16: /assets/images/favicon/favicon-16.png
+apple_touch_icon: /assets/images/favicon/apple-touch-icon.png   # 180×180
 
 # Sosyal hesaplar: boş olanlar sitede gösterilmez.
 social:

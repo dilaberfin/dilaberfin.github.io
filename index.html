@@ -10,6 +10,10 @@ description: "[Site açıklaması (arama motorları için) buraya gelecek]"
 <section class="banner" aria-labelledby="banner-title">
   <div class="banner__media" aria-hidden="true"></div>
   <div class="container banner__inner">
+    {%- assign mark = site.data.site.logo.mark %}
+    {%- if mark.src %}
+    <img class="banner__mark" src="{{ mark.src | relative_url }}" alt="" width="{{ mark.width }}" height="{{ mark.height }}">
+    {%- endif %}
     <p class="eyebrow">Kebapname Bulvar · Kebapname Terrapark</p>
     <h1 id="banner-title" class="banner__title"><span class="placeholder">[Slogan buraya gelecek]</span></h1>
     <p class="banner__lead"><span class="placeholder">[Kısa karşılama cümlesi buraya gelecek]</span></p>

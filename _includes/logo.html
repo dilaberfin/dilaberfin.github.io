@@ -1,12 +1,15 @@
 {%- comment -%}
-  LOGO — tek yer. _data/site.yml içindeki `logo` doluysa görsel, boşsa metin logosu gösterilir.
+  LOGO — tek yer. _data/site.yml içindeki `logo.header` doluysa görsel, boşsa metin logosu gösterilir.
+  Link adı ekran okuyucuya "Kebapname, ana sayfa" olarak gider (dil dosyasında logo_home).
 {%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
 {%- assign home_url = "/" -%}
 {%- if page.lang != site.default_lang %}{% assign home_url = "/" | append: page.lang | append: "/" %}{% endif -%}
+{%- assign logo = site.data.site.logo.header -%}
 <a class="logo" href="{{ home_url | relative_url }}">
-  {%- if site.data.site.logo -%}
-  <img src="{{ site.data.site.logo | relative_url }}" alt="{{ site.title }}" width="160" height="48">
+  {%- if logo.src -%}
+  <img src="{{ logo.src | relative_url }}" alt="{{ t.logo_home }}" width="{{ logo.width }}" height="{{ logo.height }}">
   {%- else -%}
-  <span class="logo__text">{{ site.title }}</span>
+  <span class="logo__text">{{ site.title }}</span><span class="visually-hidden">, {{ t.nav.home }}</span>
   {%- endif -%}
 </a>
