@@ -1,0 +1,10 @@
+{%- comment -%}
+  Bir şubenin menü sayfasının gövdesi (menu/bulvar.html, menu/terrapark.html).
+  Başlık bandı (geri bağlantısı, şube etiketi, h1) _layouts/page.html'de çizilir.
+  Bu sayfada diğer şubenin menüsüne giden bağlantı YOKTUR; geçiş sadece şube seçim sayfasından.
+{%- endcomment -%}
+<section class="section section--menu">
+  <div class="container container--narrow">
+    {% include menu-list.html branch=page.branch_id %}
+  </div>
+</section>

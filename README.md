@@ -32,6 +32,66 @@ Sitede kullanılan dosyalar ve `_data/site.yml` içindeki karşılıkları:
 
 Paylaşım görselinin açıklaması (ekran okuyucular için) `_data/i18n/tr.yml` içinde `meta.og_image_alt` satırındadır.
 
+## Menü nasıl güncellenir?
+
+Menü tek bir dosyada durur: `_data/menu.yml`. Sayfa (`/menu/`) bu dosyadan otomatik oluşur; HTML'ye dokunmanız gerekmez. Değişiklikten sonra önizlemede kontrol edin (`bundle exec jekyll serve`).
+
+**İki şube, iki liste:**
+
+Menü sayfası (`/menu/`) bir **şube seçim sayfasıdır**; her şubenin menüsü kendi sayfasındadır. Menü sayfalarında diğer şubenin menüsüne doğrudan bağlantı yoktur (yanlış şubenin menüsüne bakılmasın diye); geçiş "Şube seçimine dön" ile seçim sayfasından yapılır.
+
+| Şube | Menünün yeri (veri) | Menü sayfası | Kategori adresleri |
+|---|---|---|---|
+| Kebapname Bulvar | dosyanın en altındaki `categories:` listesi | `/menu/bulvar/` (`menu/bulvar.html`) | `/menu/bulvar/#corbalar`, `/menu/bulvar/#kebaplar` … |
+| Kebapname Terrapark | `branches:` → `terrapark:` → `categories:` listesi | `/menu/terrapark/` (`menu/terrapark.html`) | `/menu/terrapark/#corbalar`, `/menu/terrapark/#kebaplar` … |
+
+Menü sayfalarının başlığı ("Kebapname Bulvar Menüsü"), sekme başlığı ("Menü · Kebapname Bulvar"), açıklaması ve şube etiketleri `_data/branches.yml` (`name`, `short_name`, `menu_url`) ve `_data/i18n/tr.yml` (`menu:` bölümü) dosyalarından otomatik gelir.
+
+**Eski adresler:** Menüler eskiden tek sayfada sekmelerdeydi (`/menu/#bulvar`, `/menu/#terrapark`, `/menu/#kebaplar`, `/menu/#terrapark-kebaplar`). `menu/index.html` içindeki küçük bir betik bu adresleri yeni sayfalara çevirir (`#` sonrası sunucuya gitmediği için GitHub Pages bunu sunucuda yapamaz).
+
+**Yeni bir şube eklemek:** `_data/branches.yml`'e şubeyi (`menu_url` dahil) ve `_data/menu.yml`'e `branches:` altında ayarlarını ekleyin, `menu/bulvar.html`'i kopyalayıp `branch_id`, `ref` ve `permalink` satırlarını değiştirin.
+
+İki listenin biçimi aynıdır. Her kategoride `items` (ürünler), isteğe bağlı `extras` (ilaveler, ör. Kaşar) ve `note` (bölüm notu) bulunur. Her ürünün değişmeyen bir `id`'si vardır (ör. `adana-kebap`).
+
+> **Dikkat:** İki şubede ortak olan ürünler (ör. Adana Kebap) iki listede ayrı ayrı durur. Ortak bir ürünün fiyatı veya açıklaması değişirse **iki listede de** güncelleyin. Bir şubeye özel değişiklikte sadece o şubenin listesini değiştirin.
+
+**Doğru şubeyi bulmak:** dosyada ürün adını arayın (ör. "Adana Kebap"). İlk sonuç `branches:` → `terrapark:` altındaysa Terrapark'tır (girintisi daha derindir); dosyanın sonundaki `categories:` altındaysa Bulvar'dır.
+
+**Fiyat değiştirmek:** ürünü ilgili şubenin listesinde bulun, `price` satırındaki sayıyı değiştirin. Sadece sayı yazın (ör. `price: 650`); "₺" sitede otomatik eklenir.
+
+**Ürün eklemek:** ilgili şubenin ilgili kategorisindeki `items` listesine, **üstündeki ürünlerle aynı girintiyle** yeni bir blok ekleyin. Sıra, sayfadaki sıradır.
+
+```yaml
+      - id: yeni-urun-adi            # küçük harf, Türkçe karakter yok, boşluk yerine tire; aynı listede tekrar etmesin
+        name: { tr: "Yeni Ürün Adı", en: null }
+        description: { tr: "Menüdeki açıklama.", en: null }   # açıklama yoksa: { tr: null, en: null }
+        price: 500
+```
+
+(Terrapark listesinde girinti dört boşluk daha fazladır; üstteki ürünü örnek alın.)
+
+**Ürün kaldırmak:** ürünün dört satırlık bloğunu ilgili şubenin listesinden silin.
+
+**Kategori eklemek veya kaldırmak:** kategori bloğunu (`- id:`, `name:`, `items:` …) ilgili şubenin listesine ekleyin ya da silin. Kategori çubuğu ve bağlantılar otomatik oluşur.
+
+**Şube ayarları:** `branches` bölümünde her şube için:
+
+```yaml
+branches:
+  bulvar:
+    ready: true                          # false iken sayfada "menü buraya gelecek" yazısı görünür
+  terrapark:
+    ready: true
+    categories: [...]                    # Terrapark'ın kendi listesi (yoksa Bulvar'ın listesi kullanılır)
+    # İsteğe bağlı, listeyi değiştirmeden küçük farklar için:
+    # unavailable: [kuzu-karski]         # bu şubede gösterilmeyecek ürünler
+    # prices: { adana-kebap: 640 }       # bu şubede farklı olan fiyatlar
+```
+
+**Yazım kuralları (iki şubede aynı):** menü metni orijinal menüden aynen alınır. Ürün adları başlık biçimindedir (Kaşarlı Pide); Adana, Urfa gibi özel isimler büyük harfle ve ek alırken kesme işaretiyle yazılır (Adana'dan); gramaj "gr" ile yazılır; ilave adı "Kaşar"dır.
+
+**İngilizce eklemek:** her `name`, `description` ve `note` satırındaki `en: null` yerine çeviriyi yazın (ör. `en: "Lentil soup"`), iki şubenin listesinde de. İngilizce sayfada açıklaması veya notu çevrilmemiş satırlar gizlenir (Türkçe gösterilmez); adı çevrilmemiş ürünlerde Türkçe ad gösterilir. Menünün İngilizce sayfası, çeviri tamamlanınca README'deki "İngilizce sayfa nasıl eklenir?" adımlarıyla açılır.
+
 ## Sayfa açıklaması (arama motorları için)
 
 Her sayfanın açıklaması otomatik olarak sayfanın `intro` metninden gelir. Özel bir açıklama yazmak için sayfanın en üstündeki bölüme (front matter) `description` satırı ekleyin:

@@ -6,6 +6,12 @@
 {%- endcomment -%}
 {%- assign meta_desc = page.description | default: page.intro | default: t.meta.default_description | strip_html | strip -%}
 {%- if page.ref == "home" %}{% assign meta_title = site.title %}{% else %}{% assign meta_title = page.title | append: " · " | append: site.title %}{% endif -%}
+{%- comment -%} Şube menü sayfaları: "Menü · Kebapname Bulvar" ve "Kebapname Bulvar şubesinin menüsü ve fiyatları." {%- endcomment -%}
+{%- if page.section == "menu" and page.branch_id -%}
+  {%- assign mb_head = site.data.branches | where: "id", page.branch_id | first -%}
+  {%- assign meta_title = t.menu.page_title | replace: "%s", mb_head.name -%}
+  {%- assign meta_desc = page.description | default: t.menu.page_description | replace: "%s", mb_head.name -%}
+{%- endif -%}
 {%- comment -%} Bu sayfanın etkin dillerdeki karşılıkları (hreflang ve dil seçici ile aynı mantık) {%- endcomment -%}
 {%- if page.ref %}{% assign alternates = site.pages | where: "ref", page.ref | where_exp: "p", "site.languages contains p.lang" %}{% else %}{% assign alternates = "" | split: "" %}{% endif -%}
   <meta charset="utf-8">
@@ -67,4 +73,5 @@
   {%- comment -%} JS çalışacaksa menüyü ilk çizimden önce gizlemek için sınıfı hemen ekle {%- endcomment %}
   <script>document.documentElement.classList.add('has-js');</script>
   <link rel="preload" href="{{ '/assets/fonts/montserrat/montserrat-latin-wght.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {%- comment -%} ?v= derleme zamanı: her yayında değişir, tarayıcı eski CSS/JS'i önbellekten kullanmaz {%- endcomment %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">

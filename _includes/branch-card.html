@@ -3,12 +3,12 @@
   detail=true → adres, saat ve iletişim butonlarını gösterir.
   heading → başlık seviyesi (varsayılan h3).
   title → başlık metni (varsayılan şube adı; detay sayfasında "Şube bilgileri").
+  menu_only=true → sadece "<Şube> Menüsü" ana butonu (menü şube seçim sayfası).
 {%- endcomment -%}
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- assign b = include.branch -%}
 {%- assign h = include.heading | default: "h3" -%}
 {%- assign lang = page.lang -%}
-{%- assign menu_nav = site.data.nav | where: "ref", "menu" | first -%}
 <article class="card branch-card" id="sube-{{ b.id }}">
   <div class="card__media">
     {%- if b.image %}
@@ -54,10 +54,14 @@
         {%- if b.maps_url %}<li><a class="btn btn--outline" href="{{ b.maps_url }}" rel="noopener">{% include icons/map-pin.svg %}{{ t.branch.directions }}</a></li>{% endif %}
         {%- if b.email %}<li><a class="btn btn--outline" href="mailto:{{ b.email }}">{% include icons/mail.svg %}{{ t.branch.email }}</a></li>{% endif %}
       {%- endif %}
+      {%- if include.menu_only %}
+      <li><a class="btn" href="{{ b.menu_url[page.lang] | relative_url }}">{{ t.menu.branch_menu_title | replace: "%s", b.short_name }}<span class="visually-hidden"> ({{ b.name }})</span></a></li>
+      {%- else %}
       {%- unless include.hide_detail_link %}
       <li><a class="btn{% if include.detail %} btn--outline{% endif %}" href="{{ b.url[page.lang] | relative_url }}">{{ t.branch.details }}<span class="visually-hidden">: {{ b.name }}</span></a></li>
       {%- endunless %}
-      <li><a class="btn btn--outline" href="{{ menu_nav.url[page.lang] | relative_url }}#{{ b.id }}">{{ t.branch.branch_menu }}<span class="visually-hidden">: {{ b.name }}</span></a></li>
+      <li><a class="btn btn--outline" href="{{ b.menu_url[page.lang] | relative_url }}">{{ t.branch.branch_menu }}<span class="visually-hidden">: {{ b.name }}</span></a></li>
+      {%- endif %}
     </ul>
   </div>
 </article>

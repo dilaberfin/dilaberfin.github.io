@@ -7,24 +7,39 @@ intro: "[Menü sayfası giriş metni buraya gelecek]"
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- comment -%}
-  JS kapalıyken: iki şube menüsü alt alta görünür, üstteki linklerle atlanır.
-  JS açıkken (site.js): linkler sekmeye dönüşür, sadece seçili şube görünür. #bulvar / #terrapark ile açılır.
-{%- endcomment -%}
-<section class="section">
-  <div class="container container--narrow">
-    <nav class="branch-tabs" aria-label="{{ t.menu.choose_branch }}" data-tabs>
-      <ul class="branch-tabs__list">
-        {%- for b in site.data.branches %}
-        <li><a class="branch-tabs__tab" href="#{{ b.id }}" data-tab="{{ b.id }}">{{ b.name }}</a></li>
-        {%- endfor %}
-      </ul>
-    </nav>
+  ŞUBE SEÇİM SAYFASI. Her şubenin menüsü kendi sayfasında: /menu/bulvar/, /menu/terrapark/.
 
-    {%- for b in site.data.branches %}
-    <section class="menu-panel" id="{{ b.id }}" aria-labelledby="{{ b.id }}-menu-title" data-panel="{{ b.id }}" tabindex="-1">
-      <h2 class="menu-panel__title" id="{{ b.id }}-menu-title">{{ b.name }}</h2>
-      {% include menu-list.html branch=b.id %}
-    </section>
-    {%- endfor %}
+  Eski adres yönlendirmesi: menüler eskiden bu sayfada sekmelerdeydi (/menu/#bulvar, /menu/#terrapark,
+  Bulvar kategorileri /menu/#kebaplar, Terrapark kategorileri /menu/#terrapark-kebaplar).
+  "#" sonrası sunucuya gitmediği için GitHub Pages bunu yönlendiremez; aşağıdaki küçük betik
+  tarayıcıda eski adresi yeni sayfaya çevirir (location.replace: geri tuşu eski adrese takılmaz).
+  JS kapalıysa yönlendirme olmaz, ziyaretçi bu seçim sayfasını görür.
+{%- endcomment -%}
+{%- assign first_branch = site.data.branches.first -%}
+<script>
+(function () {
+  var hash = decodeURIComponent(location.hash.slice(1));
+  if (!hash) return;
+  var menus = { {% for b in site.data.branches %}"{{ b.id }}": "{{ b.menu_url[page.lang] | relative_url }}"{% unless forloop.last %}, {% endunless %}{% endfor %} };
+  var oldFirstBranchCategories = {{ site.data.menu.categories | map: "id" | jsonify }};
+  var target = menus[hash] || null;
+  if (!target) {
+    for (var id in menus) {
+      if (hash.indexOf(id + '-') === 0) { target = menus[id] + '#' + hash.slice(id.length + 1); break; }
+    }
+  }
+  if (!target && oldFirstBranchCategories.indexOf(hash) > -1) target = menus["{{ first_branch.id }}"] + '#' + hash;
+  if (target) location.replace(target);
+})();
+</script>
+
+<section class="section" aria-labelledby="menu-secim-baslik">
+  <div class="container">
+    <h2 id="menu-secim-baslik" class="section__title text-center">{{ t.menu.selection_title }}</h2>
+    <div class="grid grid--2">
+      {%- for b in site.data.branches %}
+      {% include branch-card.html branch=b menu_only=true %}
+      {%- endfor %}
+    </div>
   </div>
 </section>

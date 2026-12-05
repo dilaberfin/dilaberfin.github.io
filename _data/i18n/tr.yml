@@ -1,6 +1,7 @@
 # Arayüz metinleri (Türkçe). en.yml aynı anahtarları içermeli.
 lang_name: Türkçe
 skip_link: İçeriğe geç
+back_to_top: Başa dön
 logo_home: "Kebapname, ana sayfa"
 nav_label: Ana menü
 menu_open: Menüyü aç
@@ -39,8 +40,21 @@ meta:
   og_locale: tr_TR
   og_image_alt: "Kebapname logosu, altında Bulvar ve Terrapark şube adları"
 menu:
-  choose_branch: Şube seçin
   categories: Kategoriler
+  # %s yerine şube adı gelir
+  selection_title: Hangi şubenin menüsüne bakmak istersiniz?
+  back_to_selection: Şube seçimine dön
+  branch_label: Şube
+  branch_menu_title: "%s Menüsü"
+  page_title: "Menü · %s"
+  page_description: "%s şubesinin menüsü ve fiyatları."
+  category_nav: "%s menü kategorileri"
+  scroll_prev: Önceki kategorileri göster
+  scroll_next: Sonraki kategorileri göster
+  extras: İlaveler
+  price: Fiyat
+  currency_name: TL
+  coming_soon: "[Bu şubenin menüsü buraya gelecek]"
 footer:
   branches: Şubelerimiz
   follow: Bizi takip edin

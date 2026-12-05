@@ -28,7 +28,8 @@ GitHub Pages'te `dilaberfin.github.io` reposundan yayınlanır. Başlangıç nok
 | Ana sayfa | `index.html` | `/` |
 | Şubeler | `subeler/index.html` | `/subeler/` |
 | Şube detay | `subeler/bulvar.html`, `subeler/terrapark.html` | `/subeler/bulvar/`, `/subeler/terrapark/` |
-| Menü | `menu/index.html` | `/menu/` (şube sekmeleri: `#bulvar`, `#terrapark`) |
+| Menü (şube seçimi) | `menu/index.html` | `/menu/` (eski `#bulvar`, `#terrapark`, `#kategori` adreslerini yeni sayfalara yönlendirir) |
+| Şube menüsü | `menu/bulvar.html`, `menu/terrapark.html` (gövde: `_includes/menu-page.html`) | `/menu/bulvar/`, `/menu/terrapark/` |
 | Hakkında | `hakkinda/index.html` | `/hakkinda/` |
 | İletişim | `iletisim/index.html` | `/iletisim/` |
 | 404 | `404.html` | — |
@@ -47,7 +48,9 @@ Her sayfanın front matter'ında `lang` (`tr`), `ref` (dilden bağımsız sayfa 
 Logo dosyaları `assets/images/logo/`, yolları `_data/site.yml` → `logo.header` / `logo.footer` / `logo.mark`. Header linki `_includes/logo.html` (adı: `logo_home`, "Kebapname, ana sayfa"); footer ve banner logoları dekoratif (`alt=""`). Zemin koyu olduğu için krem varyantlar kullanılır; logo eğilmez, kırpılmaz, rengi değiştirilmez. Orijinal 26 SVG `KEBAPNAME LOGOLAR-SVG/` klasöründe yerelde durur, repoya girmez. Ayrıntılı tablo README'de.
 
 ### Menü verisi
-`_data/menu.yml`: kategoriler, ürünler. Her ürünün metni dil anahtarlıdır (`name.tr`, `name.en`). Fiyatlar şubeye göre girilir (`price.bulvar`, `price.terrapark`, boşsa "Fiyat eklenecek"). Ürünün hangi şubelerde olduğu `branches` listesindedir. İki şubenin menüsü aynıysa menü sayfası şube seçiciyi göstermez.
+`_data/menu.yml`. **Bulvar:** dosyanın sonundaki ortak `categories` listesi. **Terrapark:** `branches.terrapark.categories` (kendi tam listesi; menüsü Bulvar'dan çok farklı: Tavalar bölümü, 32 ürün farkı, farklı sıra). Şablon şubenin kendi listesi varsa onu, yoksa ortak listeyi kullanır (`_includes/menu-list.html` + `menu-item.html`). Biçim: her ürünün sabit `id`'si, `name`/`description`/`note` için `tr` ve `en`, `price` sayı (TL); ilaveler `extras`, bölüm notu `note`. Ek şube ayarları: `ready` (false → yer tutucu), `unavailable: [id]`, `prices: { id: fiyat }`. İki şubede ortak ürünler iki listede ayrı durur; ortak değişiklik iki yerde yapılır.
+Menü sayfaları ayrıdır (yanlış şube riskine karşı): menü sayfasında diğer şubenin menüsüne doğrudan bağlantı konmaz; geçiş sadece `/menu/` şube seçim sayfasından. Şube menü sayfalarında `section: menu` + `branch_id`; başlık bandı (geri bağlantısı, şube etiketi, "Kebapname Bulvar Menüsü" h1) `_layouts/page.html`, sekme başlığı/açıklama `head.html`. Başlık sırası: h1 şube menüsü → h2 kategori → h3 ilaveler.
+Menü metni kaynak PDF'ten aynen alınır; düzeltme veya uydurma (alerjen, etiket, gramaj, görsel) yapılmaz. Kullanıcının yazım kararları (iki şubede aynı): özel isimler büyük harf (Adana, Urfa) ve ekte kesme işareti (Adana'dan); "gram" yerine "gr"; Ezmeli açıklamalarında "harmanlanır." (nokta); "Kaşar Farkı" yerine "Kaşar"; "Emirdağ Pidesi"; "1,5" Karışık Izgara'ya ait. Kuzu Karski ve PDF'teki diğer noktalamalar aynen. Kaynak PDF'ler proje klasöründe ve `.gitignore`'da (`*.pdf`).
 
 ## Tasarım sistemi
 - Ton: sıcak, Anadolu esintili, gelenekten moderne; sade, şık, erişilebilir.

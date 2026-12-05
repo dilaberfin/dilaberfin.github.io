@@ -1,0 +1,9 @@
+{%- comment -%}
+  Yüzen "Başa dön" düğmesi. Sayfanın front matter'ında `back_to_top: true` olan sayfalarda görünür (şu an: Menü).
+  JS varken: sayfa bir ekran boyu aşağı kaydırılınca belirir; tıklanınca en üste kayar ve odağı içeriğin başına taşır.
+  JS yoksa: her zaman görünür, #main bağlantısı olarak yine sayfanın başına götürür.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+<a class="to-top" href="#main" data-to-top>
+  {% include icons/arrow-up.svg %}<span class="visually-hidden">{{ t.back_to_top }}</span>
+</a>

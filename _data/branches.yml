@@ -4,7 +4,9 @@
 
 - id: bulvar
   name: Kebapname Bulvar
+  short_name: Bulvar
   url: { tr: /subeler/bulvar/, en: /en/branches/bulvar/ }
+  menu_url: { tr: /menu/bulvar/, en: /en/menu/bulvar/ }
   summary: { tr: null, en: null }
   address: { tr: null, en: null }
   phone: null
@@ -17,7 +19,9 @@
 
 - id: terrapark
   name: Kebapname Terrapark
+  short_name: Terrapark
   url: { tr: /subeler/terrapark/, en: /en/branches/terrapark/ }
+  menu_url: { tr: /menu/terrapark/, en: /en/menu/terrapark/ }
   summary: { tr: null, en: null }
   address: { tr: null, en: null }
   phone: null

@@ -1,30 +1,1012 @@
-# Menü verisi. Aşağıdakiler YER TUTUCU örneklerdir; gerçek ürünlerle değiştirilecek.
-# name / description: dil anahtarlı (tr, en). en boşsa İngilizce sayfada tr gösterilir.
-# price: şubeye göre; null → "Fiyat eklenecek". Sadece rakam yazın (ör. 350), para birimi otomatik eklenir.
-# branches: ürünün bulunduğu şubeler. Bir şubede yoksa listeden çıkarın.
+# Kebapname menüsü — ORTAK MENÜ + ŞUBE FARKLARI
+# Metinler menüden aynen alınmıştır; değiştirmeyin, uydurma bilgi eklemeyin.
+# name / description / note: tr dolu, en boş (null). İngilizce sonra eklenecek.
+# price: TL, sadece sayı (ör. 170). Sitede "170 ₺" olarak gösterilir.
 
 currency: "₺"
 
-categories:
-  - id: kategori-1
-    name: { tr: "[Kategori adı buraya gelecek]", en: null }
-    items:
-      - id: urun-1
-        name: { tr: "[Ürün adı buraya gelecek]", en: null }
-        description: { tr: "[Ürün açıklaması buraya gelecek]", en: null }
-        price: { bulvar: null, terrapark: null }
-        branches: [bulvar, terrapark]
-      - id: urun-2
-        name: { tr: "[Ürün adı buraya gelecek]", en: null }
-        description: { tr: "[Ürün açıklaması buraya gelecek]", en: null }
-        price: { bulvar: null, terrapark: null }
-        branches: [bulvar, terrapark]
+# Şubeler. Bir şubenin kendi `categories` listesi varsa o kullanılır (Terrapark),
+# yoksa en alttaki ortak `categories` listesi kullanılır (Bulvar).
+# Küçük farklar için: unavailable: [ürün-id]  ·  prices: { ürün-id: fiyat }
+branches:
+  bulvar:
+    ready: true            # ortak menü aynen geçerli
+  terrapark:
+    ready: true
+    # Terrapark menüsü Bulvar'dan çok farklı (32 ürün farkı, "Tavalar" bölümü, farklı sıra ve yazımlar);
+    # bu yüzden kendi tam listesini taşır. Kaynak: KEBAPNAME MENÜ ÇALIŞMASI terrapark.pdf (repoda değil).
+    # NOT: İki şubede ortak olan ürünlerin fiyatı değişirse burayı da güncelleyin.
+    categories:
+      - id: corbalar
+        name: { tr: "Çorbalar", en: null }
+        items:
+          - id: kasarli-domates-corbasi
+            name: { tr: "Kaşarlı Domates Çorbası", en: null }
+            description: { tr: "Rendelenmiş domates ve kaşar ile içinizi ısıtacak sıcak bir lezzet.", en: null }
+            price: 220
+          - id: ezogelin-corbasi
+            name: { tr: "Ezogelin Çorbası", en: null }
+            description: { tr: "Kırmızı mercimek, domates, özel baharatlar ve kemik suyuyla hazırlanmış sıcak bir lezzet.", en: null }
+            price: 180
 
-  - id: kategori-2
-    name: { tr: "[Kategori adı buraya gelecek]", en: null }
+      - id: baslangiclar
+        name: { tr: "Başlangıçlar", en: null }
+        items:
+          - id: cig-kofte
+            name: { tr: "Çiğ Köfte", en: null }
+            description: { tr: "Esmer ince bulgur, özel salça karışımı, baharatlar ve nar ekşisiyle hazırlanan; taze yeşilliklerle zenginleştirilmiş geleneksel lezzet.", en: null }
+            price: 200
+          - id: haslama-icli-kofte-3-adet
+            name: { tr: "Haşlama İçli Köfte (3 Adet)", en: null }
+            description: { tr: "İnce bulgurla hazırlanan dış kaplamanın, özenle hazırlanmış cevizli kıymalı iç harçla buluştuğu geleneksel lezzet.", en: null }
+            price: 300
+          - id: kuru-patlican-dolmasi
+            name: { tr: "Kuru Patlıcan Dolması", en: null }
+            description: { tr: "Geleneksel usulde hazırlanan kuru patlıcanların, özel baharatlarla zenginleştirilmiş iç harçla doldurulmasıyla hazırlanır.", en: null }
+            price: 400
+          - id: kuru-cacik
+            name: { tr: "Kuru Cacık", en: null }
+            description: { tr: "Süzme yoğurt, salatalık ve aromatik dokunuşlarla hazırlanan serinletici lezzet.", en: null }
+            price: 170
+          - id: yogurt
+            name: { tr: "Yoğurt", en: null }
+            description: { tr: null, en: null }
+            price: 170
+
+      - id: salatalar
+        name: { tr: "Salatalar", en: null }
+        items:
+          - id: mevsim-salata
+            name: { tr: "Mevsim Salata", en: null }
+            description: { tr: "Mevsim yeşillikleri, taze domates ve salatalığın özel sosuyla buluştuğu hafif ve ferah bir lezzet.", en: null }
+            price: 190
+          - id: kasik-salata
+            name: { tr: "Kaşık Salata", en: null }
+            description: { tr: "İncecik doğranmış domates, soğan, salatalık ve maydanozun; limon, nar ekşisi ve zeytinyağı ile harmanlandığı bol aromalı bir lezzet.", en: null }
+            price: 220
+          - id: gevurdagi-salatasi
+            name: { tr: "Gevurdağı Salatası", en: null }
+            description: { tr: "İncecik doğranmış domates, soğan, salatalığın; bol ceviz, nar ekşisi ve zeytinyağı ile buluştuğu, kendine özgü lezzetiyle öne çıkan salata.", en: null }
+            price: 250
+          - id: kebapname-fit-salata
+            name: { tr: "Kebapname Fit Salata", en: null }
+            description: { tr: "Taze mevsim yeşillikleri ve ızgara tavuk parçalarının, özel salata sosuyla buluştuğu, hafif ve dengeli bir lezzet.", en: null }
+            price: 550
+
+      - id: donerler
+        name: { tr: "Dönerler", en: null }
+        items:
+          - id: sade-doner
+            name: { tr: "Sade Döner", en: null }
+            description: { tr: "150 gr döner eti pişirilerek servis edilir.", en: null }
+            price: 600
+          - id: yogurtlu-doner
+            name: { tr: "Yoğurtlu Döner", en: null }
+            description: { tr: "150 gr döner eti yoğurt eşliğinde, özel sosuyla servis edilir.", en: null }
+            price: 630
+          - id: iskender
+            name: { tr: "İskender", en: null }
+            description: { tr: "150 gr döner eti, özel sos ve kesme yoğurtla buluşur.", en: null }
+            price: 630
+          - id: pilav-ustu-doner
+            name: { tr: "Pilav Üstü Döner", en: null }
+            description: { tr: "Pilav üzerinde 150 gr döner eti, pide ve tereyağı eşliğinde servis edilir.", en: null }
+            price: 650
+          - id: doner-lokma
+            name: { tr: "Döner Lokma", en: null }
+            description: { tr: "150 gr döner etinin lavaş, özel sos ve tereyağıyla buluştuğu, yoğurt eşliğinde sunulan lezzet.", en: null }
+            price: 630
+          - id: sandvic-doner
+            name: { tr: "Sandviç Döner", en: null }
+            description: { tr: "80 gr döner eti; marul, domates ve özel sos ile sandviç ekmeği arasında servis edilir.", en: null }
+            price: 320
+        note: { tr: "Lezzetlerimiz pilav, tırnak pide veya lavaş, domates ve biber eşliğinde servis edilir.", en: null }
+
+      - id: kebaplar
+        name: { tr: "Kebaplar", en: null }
+        items:
+          - id: adana-kebap
+            name: { tr: "Adana Kebap", en: null }
+            description: { tr: "200 gr Adana kıyması, köz domates ve köz biber eşliğinde servis edilir.", en: null }
+            price: 620
+          - id: adana-lokma
+            name: { tr: "Adana Lokma", en: null }
+            description: { tr: "200 gr Adana kebabın özel sos, tereyağı ve yoğurtla buluştuğu lezzetli bir sunum.", en: null }
+            price: 650
+          - id: adana-yogurtlu
+            name: { tr: "Adana Yoğurtlu", en: null }
+            description: { tr: "Pide üzerinde servis edilen 200 gr Adana kebap, özel sos, tereyağı ve yoğurtla tamamlanır.", en: null }
+            price: 650
+          - id: adana-iskender
+            name: { tr: "Adana İskender", en: null }
+            description: { tr: "Pide üzerinde servis edilen 200 gr Adana kebap, özel sos, tereyağı ve kesme yoğurt eşliğinde servis edilir.", en: null }
+            price: 650
+          - id: adana-ezmeli
+            name: { tr: "Adana Ezmeli", en: null }
+            description: { tr: "Közlenmiş domates, biber ve soğan, özel sosla harmanlanır. 200 gr Adana kıyması; tereyağı ve rendelenmiş kaşarla tırnak pide eşliğinde sunulur.", en: null }
+            price: 700
+          - id: adana-alinazik
+            name: { tr: "Adana Alinazik", en: null }
+            description: { tr: "Közlenmiş patlıcanın tereyağı ve yoğurtla buluştuğu özel lezzet, 200 gr Adana kebap ve pide eşliğinde servis edilir.", en: null }
+            price: 700
+          - id: urfa-kebap
+            name: { tr: "Urfa Kebap", en: null }
+            description: { tr: "200 gr acısız Urfa kıyması, köz domates ve köz biber eşliğinde servis edilir.", en: null }
+            price: 620
+          - id: beyti-kebap
+            name: { tr: "Beyti Kebap", en: null }
+            description: { tr: "Maydanoz, sarımsak ve etle hazırlanan 250 gr Beyti kebap kıyması, özenle pişirilerek servis edilir.", en: null }
+            price: 770
+          - id: beyti-lokma
+            name: { tr: "Beyti Lokma", en: null }
+            description: { tr: "Maydanoz, sarımsak ve tereyağıyla hazırlanan 250 gr Beyti kebap kıyması; kesme yoğurt ve özel sos eşliğinde sunulur.", en: null }
+            price: 800
+          - id: citir-kebap
+            name: { tr: "Çıtır Kebap", en: null }
+            description: { tr: "200 gr Adana, 200 gr Urfa veya 150 gr döner seçenekleriyle hazırlanan kebap; yoğurt, Antep fıstığı, közlenmiş domates ve biberle servis edilir.", en: null }
+            price: 780
+          - id: kuzu-sis
+            name: { tr: "Kuzu Şiş", en: null }
+            description: { tr: "200 gr kuzu eti ve özel sosla hazırlanan şiş kebap özenle pişirilerek servis edilir.", en: null }
+            price: 800
+          - id: kuzu-sis-yogurtlu
+            name: { tr: "Kuzu Şiş Yoğurtlu", en: null }
+            description: { tr: "Pide üzerinde servis edilen 200 gr kuzu şiş kebap, özel sos, yoğurt ve tereyağıyla tamamlanır.", en: null }
+            price: 830
+          - id: kuzu-sis-alinazik
+            name: { tr: "Kuzu Şiş Alinazik", en: null }
+            description: { tr: "200 gr kuzu şiş kebap; közlenmiş patlıcan, tereyağı ve yoğurtla hazırlanan özel Alinazik eşliğinde servis edilir.", en: null }
+            price: 870
+          - id: kuzu-sis-ezmeli
+            name: { tr: "Kuzu Şiş Ezmeli", en: null }
+            description: { tr: "Közlenmiş domates, biber ve soğan, özel sosla harmanlanır. 200 gr kuzu şiş; tereyağı ve rendelenmiş kaşarla tırnak pide eşliğinde sunulur.", en: null }
+            price: 880
+          - id: tavuk-sis
+            name: { tr: "Tavuk Şiş", en: null }
+            description: { tr: "Özel sosla marine edilen 200 gr kemiksiz tavuk eti pişirilerek servis edilir.", en: null }
+            price: 580
+          - id: tavuk-incik-kanat
+            name: { tr: "Tavuk İncik Kanat", en: null }
+            description: { tr: "Özel sosla marine edilen 300 gr kemikli tavuk eti pişirilerek servis edilir.", en: null }
+            price: 580
+          - id: tavuk-sade-kanat
+            name: { tr: "Tavuk Sade Kanat", en: null }
+            description: { tr: "Özel sosla marine edilen 300 gr kemikli tavuk eti pişirilerek servis edilir.", en: null }
+            price: 620
+          - id: 1-5-karisik-izgara
+            name: { tr: "1,5 Karışık Izgara", en: null }
+            description: { tr: "100 gr tavuk şiş, 100 gr kuzu şiş ve 100 gr Adana kebabın buluştuğu doyurucu bir ızgara şöleni, 1 adet fındık lahmacun ile servis edilir.", en: null }
+            price: 1000
+        note: { tr: "Lezzetlerimiz pilav, tırnak pide veya lavaş, domates ve biber eşliğinde servis edilir.", en: null }
+
+      - id: kofte-ve-balabanlar
+        name: { tr: "Köfte ve Balabanlar", en: null }
+        items:
+          - id: izgara-kofte
+            name: { tr: "Izgara Köfte", en: null }
+            description: { tr: "250 gr ızgara köfte pişirilerek eşlikçileriyle servis edilir.", en: null }
+            price: 520
+          - id: yogurtlu-izgara-kofte
+            name: { tr: "Yoğurtlu Izgara Köfte", en: null }
+            description: { tr: "250 gr ızgara köfte, pide üzerinde; yoğurt, özel sos ve tereyağı eşliğinde servis edilir.", en: null }
+            price: 550
+          - id: sandvic-kofte
+            name: { tr: "Sandviç Köfte", en: null }
+            description: { tr: "150 gr ızgara köfte, sandviç ekmeği arasında marul ve domates ile servis edilir.", en: null }
+            price: 300
+          - id: balaban-kofte
+            name: { tr: "Balaban Köfte", en: null }
+            description: { tr: "250 gr köftenin özel Balaban pidesi üzerinde; kemik suyu, domates, biber, sos ve tereyağı ile buluştuğu Eskişehir'in geleneksel lezzeti.", en: null }
+            price: 550
+          - id: balaban-sis
+            name: { tr: "Balaban Şiş", en: null }
+            description: { tr: "200 gr kuzu şiş, yoğurt ve özel Balaban pidesi; kemik suyu, domates, biber, sos ve tereyağı eşliğinde servis edilir.", en: null }
+            price: 830
+          - id: balaban-karisik
+            name: { tr: "Balaban Karışık", en: null }
+            description: { tr: "150 gr köfte ve 100 gr kuzu şişin özel Balaban pidesi üzerinde; kemik suyu, domates, biber, sos ve tereyağı ile sunulduğu zengin bir lezzet.", en: null }
+            price: 700
+
+      - id: durumler
+        name: { tr: "Dürümler", en: null }
+        items:
+          - id: adana-durum
+            name: { tr: "Adana Dürüm", en: null }
+            description: { tr: "200 gr Adana kıyması, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+            price: 620
+          - id: urfa-durum
+            name: { tr: "Urfa Dürüm", en: null }
+            description: { tr: "200 gr Urfa kıyması, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+            price: 620
+          - id: doner-durum
+            name: { tr: "Döner Dürüm", en: null }
+            description: { tr: "150 gr döner eti, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+            price: 600
+          - id: izgara-kofte-durum
+            name: { tr: "Izgara Köfte Dürüm", en: null }
+            description: { tr: "250 gr ızgara köfte, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+            price: 520
+          - id: tavuk-sis-durum
+            name: { tr: "Tavuk Şiş Dürüm", en: null }
+            description: { tr: "200 gr tavuk şiş, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+            price: 580
+          - id: kuzu-sis-durum
+            name: { tr: "Kuzu Şiş Dürüm", en: null }
+            description: { tr: "200 gr kuzu şiş; lavaş, marul ve domates eşliğinde servis edilir; tercihe göre soğan eklenir.", en: null }
+            price: 820
+
+      - id: imza-lezzetler
+        name: { tr: "İmza Lezzetler", en: null }
+        items:
+          - id: kuzu-kaburga-kebap
+            name: { tr: "Kuzu Kaburga Kebap", en: null }
+            description: { tr: "300 gr kemikli kuzu kaburga özel baharatlarla harmanlanarak özenle pişirilir ve servis edilir.", en: null }
+            price: 840
+          - id: dana-lokum
+            name: { tr: "Dana Lokum", en: null }
+            description: { tr: "250 gr dana bonfile özel terbiyesiyle pişirilerek, kaşarlı dilim ekmek ve mezeleriyle servis edilir.", en: null }
+            price: 1250
+          - id: patlican-kebabi
+            name: { tr: "Patlıcan Kebabı", en: null }
+            description: { tr: "250 gr acısız kebap kıyması, patlıcan ve özel baharatlarla pişirilerek servis edilir.", en: null }
+            price: 830
+          - id: coban-kavurma
+            name: { tr: "Çoban Kavurma", en: null }
+            description: { tr: "200 gr kuzu eti, domates, biber, tereyağı ve özel sosla hazırlanan geleneksel kavurma.", en: null }
+            price: 820
+          - id: kuzu-pirzola
+            name: { tr: "Kuzu Pirzola", en: null }
+            description: { tr: "300 gr kemikli kuzu pirzola özel baharatlarla harmanlanarak özenle pişirilir ve servis edilir.", en: null }
+            price: 950
+          - id: kuzu-karski
+            name: { tr: "Kuzu Karski", en: null }
+            description: { tr: "250 gr yağsız kuzu sırt eti, özel baharat ve terbiyesiyle pişirilerek servis edilir.", en: null }
+            price: 1250
+          - id: kebapname-1-kisilik
+            name: { tr: "Kebapname 1 Kişilik", en: null }
+            description: { tr: "100 gr tavuk eti, 100 gr kuzu eti, 100 gr Adana kıyması, 100 gr köfte, fındık lahmacun ve parça yaprak dönerin bir araya geldiği özel Kebapname tabağı.", en: null }
+            price: 1400
+          - id: tepsi-kebabi-2-kisilik
+            name: { tr: "Tepsi Kebabı 2 Kişilik", en: null }
+            description: { tr: "200 gr tavuk eti, 200 gr kuzu eti, 100 gr Adana kıyması, 200 gr köfte, 70 gr döner ve boncuk kuşbaşı kaşarlı pide lezzetleriyle hazırlanan paylaşım tabağı.", en: null }
+            price: 2800
+          - id: kebapname-koz-kalbi-kuzu
+            name: { tr: "Kebapname Köz Kalbi (Kuzu)", en: null }
+            description: { tr: "200 gr kuzu eti ile köz patlıcan eşliğinde, tereyağı ile servis edilen özel kebap.", en: null }
+            price: 870
+          - id: kebapname-koz-kalbi-kebap
+            name: { tr: "Kebapname Köz Kalbi (Kebap)", en: null }
+            description: { tr: "200 gr kebap kıyması ile köz patlıcan eşliğinde, tereyağı ile servis edilen özel kebap.", en: null }
+            price: 700
+          - id: kiremitte-yaprak-ciger
+            name: { tr: "Kiremitte Yaprak Ciğer", en: null }
+            description: { tr: "200 gr dana ciğeri özel baharatlarla harmanlanarak kiremitte servis edilir.", en: null }
+            price: 600
+          - id: kebapname-citir-beyti
+            name: { tr: "Kebapname Çıtır Beyti", en: null }
+            description: { tr: "250 gr Beyti kebap kıyması çıtır haline getirilir, yoğurtlu patlıcan ve tereyağı eşliğinde servis edilir.", en: null }
+            price: 850
+          - id: yagli-kara
+            name: { tr: "Yağlı Kara", en: null }
+            description: { tr: "250 gr yağlı kuzu sırt özel terbiyesiyle pişirilerek servis edilir.", en: null }
+            price: 900
+          - id: domatesli-kebap
+            name: { tr: "Domatesli Kebap", en: null }
+            description: { tr: "200 gr acısız kebap kıyması, közlenmiş domateslerle ve biberle servis edilir.", en: null }
+            price: 700
+        note: { tr: "Lezzetlerimiz pilav, tırnak pide veya lavaş, domates ve biber eşliğinde servis edilir.", en: null }
+
+      - id: tavalar
+        name: { tr: "Tavalar", en: null }
+        items:
+          - id: sac-tava-1-kisilik
+            name: { tr: "Sac Tava 1 Kişilik", en: null }
+            description: { tr: "200 gr dana bonfile eti, domates ve biberin tereyağı eşliğinde sacda kavrulduğu lezzet.", en: null }
+            price: 740
+          - id: sac-tava-kuzu
+            name: { tr: "Sac Tava (Kuzu)", en: null }
+            description: { tr: "200 gr kuzu eti, domates ve biberin tereyağı eşliğinde sacda kavrulduğu lezzet.", en: null }
+            price: 840
+          - id: sac-tava-tavuk
+            name: { tr: "Sac Tava (Tavuk)", en: null }
+            description: { tr: "200 gr tavuk eti, domates ve biberin tereyağı eşliğinde sacda kavrulduğu lezzet.", en: null }
+            price: 600
+
+      - id: lahmacun-ve-pideler
+        name: { tr: "Lahmacun & Pideler", en: null }
+        items:
+          - id: findik-lahmacun
+            name: { tr: "Fındık Lahmacun", en: null }
+            description: { tr: "50 gr lahmacun harcı ile hazırlanan ince hamurlu çıtır lezzet.", en: null }
+            price: 120
+          - id: kiymali-pide
+            name: { tr: "Kıymalı Pide", en: null }
+            description: { tr: "200 gr kıymalı harç ile hazırlanan çıtır pide.", en: null }
+            price: 420
+          - id: kusbasi-pide
+            name: { tr: "Kuşbaşı Pide", en: null }
+            description: { tr: "200 gr dana kuşbaşı, domates, biber ve özel baharatlarla hazırlanan çıtır pide.", en: null }
+            price: 570
+          - id: karisik-pide
+            name: { tr: "Karışık Pide", en: null }
+            description: { tr: "190 gr dana kuşbaşı et üzerine sucuk, pastırma ve kaşar ile hazırlanan çıtır pide.", en: null }
+            price: 620
+          - id: citir-pide-adanadan
+            name: { tr: "Çıtır Pide (Adana'dan)", en: null }
+            description: { tr: "200 gr Adana kıyması ile ince hamurun, Antep fıstığı ve rendelenmiş kaşar ile buluştuğu çıtır pide.", en: null }
+            price: 650
+          - id: citir-pide-kavurmali-kasarli
+            name: { tr: "Çıtır Pide (Kavurmalı Kaşarlı)", en: null }
+            description: { tr: "200 gr dana kavurma ile ince hamurun, rendelenmiş kaşar ile buluştuğu çıtır lezzet.", en: null }
+            price: 650
+          - id: bulut-pide-donerden
+            name: { tr: "Bulut Pide (Dönerden)", en: null }
+            description: { tr: "150 gr döner eti ve rendelenmiş kaşar peyniri ile hazırlanan susamlı kapalı pide.", en: null }
+            price: 650
+          - id: karisik-pizza-sarkuteri-pizza
+            name: { tr: "Karışık Pizza (Şarküteri Pizza)", en: null }
+            description: { tr: "190 gr kuşbaşı et üzerine sucuk, pastırma ve kaşar ile hazırlanan şarküteri pizza.", en: null }
+            price: 620
+        extras:   # ilaveler (ürün değil, bölümdeki ürünlere ilave)
+          - id: lahmacun-ve-pideler-kasar
+            name: { tr: "Kaşar", en: null }
+            description: { tr: "Seçtiğiniz lezzetlere rendelenmiş kaşar peyniri eklenir.", en: null }
+            price: 80
+          - id: lahmacun-ve-pideler-yumurta-farki
+            name: { tr: "Yumurta Farkı", en: null }
+            description: { tr: "Seçtiğiniz lezzete yumurta ilave edilerek hazırlanır.", en: null }
+            price: 50
+
+      - id: tatlilar
+        name: { tr: "Tatlılar & Sütlü Tatlılar", en: null }
+        items:
+          - id: kunefe
+            name: { tr: "Künefe", en: null }
+            description: { tr: "Tel kadayıf arasında eriyen peynir, şerbet ve sıcak servisle buluşur. Fıstık ile servis edilir.", en: null }
+            price: 290
+          - id: havuc-dilim-baklava
+            name: { tr: "Havuç Dilim Baklava", en: null }
+            description: { tr: "El açması incecik hamuru, özel baklavalık tereyağı, bol Antep fıstığı ve özel şerbetiyle hazırlanan baklava.", en: null }
+            price: 300
+          - id: cevizli-ev-baklavasi
+            name: { tr: "Cevizli Ev Baklavası", en: null }
+            description: { tr: "İnce hamurlu, bol cevizli ve şerbetli ev baklavası.", en: null }
+            price: 250
+          - id: fistikli-tel-kadayif
+            name: { tr: "Fıstıklı Tel Kadayıf", en: null }
+            description: { tr: "Tel kadayıfın çıtır dokusu ve Antep fıstığının eşsiz lezzeti.", en: null }
+            price: 260
+          - id: soguk-baklava
+            name: { tr: "Soğuk Baklava", en: null }
+            description: { tr: "İncecik baklava katları, bol Antep fıstığı ve sütlü şerbetiyle hazırlanır, kakao ile servis edilir.", en: null }
+            price: 320
+          - id: kabak-tatlisi-mevsiminde
+            name: { tr: "Kabak Tatlısı (Mevsiminde)", en: null }
+            description: { tr: "Mevsiminde hazırlanan kabak tatlısı, geleneksel lezzetiyle servis edilir.", en: null }
+            price: 220
+          - id: firin-sutlac
+            name: { tr: "Fırın Sütlaç", en: null }
+            description: { tr: "Sütün ve pirincin geleneksel lezzetiyle hazırlanan, üzeri hafifçe kızarmış sütlü tatlı.", en: null }
+            price: 240
+          - id: supangle
+            name: { tr: "Supangle", en: null }
+            description: { tr: "Yoğun çikolata lezzetiyle hazırlanan, soğuk servis edilen sütlü tatlı.", en: null }
+            price: 240
+        extras:   # ilaveler (ürün değil, bölümdeki ürünlere ilave)
+          - id: tatlilar-kaymak-farki
+            name: { tr: "Kaymak Farkı", en: null }
+            description: { tr: "Tatlılarınıza kaymak ilavesiyle lezzet katın.", en: null }
+            price: 120
+          - id: tatlilar-kesme-maras-dondurma
+            name: { tr: "Kesme Maraş Dondurma", en: null }
+            description: { tr: "Tatlılarınıza Kesme Maraş dondurma ilavesiyle lezzet katın.", en: null }
+            price: 140
+
+      - id: mesrubatlar
+        name: { tr: "Meşrubatlar", en: null }
+        items:
+          - id: sise-kola
+            name: { tr: "Şişe Kola", en: null }
+            description: { tr: null, en: null }
+            price: 120
+          - id: sise-fanta
+            name: { tr: "Şişe Fanta", en: null }
+            description: { tr: null, en: null }
+            price: 120
+          - id: sise-sprite
+            name: { tr: "Şişe Sprite", en: null }
+            description: { tr: null, en: null }
+            price: 120
+          - id: cappy-meyve-suyu-cesitleri
+            name: { tr: "Cappy Meyve Suyu Çeşitleri", en: null }
+            description: { tr: null, en: null }
+            price: 140
+          - id: fuse-tea-cesitleri
+            name: { tr: "Fuse Tea Çeşitleri", en: null }
+            description: { tr: null, en: null }
+            price: 140
+          - id: ayran
+            name: { tr: "Ayran", en: null }
+            description: { tr: null, en: null }
+            price: 100
+          - id: eksi-ayran
+            name: { tr: "Ekşi Ayran", en: null }
+            description: { tr: null, en: null }
+            price: 120
+          - id: salgam
+            name: { tr: "Şalgam", en: null }
+            description: { tr: null, en: null }
+            price: 120
+          - id: sira
+            name: { tr: "Şıra", en: null }
+            description: { tr: null, en: null }
+            price: 160
+          - id: uzum-suyu
+            name: { tr: "Üzüm Suyu", en: null }
+            description: { tr: null, en: null }
+            price: 120
+          - id: limonata
+            name: { tr: "Limonata", en: null }
+            description: { tr: null, en: null }
+            price: 120
+          - id: taze-sikilmis-portakal-suyu
+            name: { tr: "Taze Sıkılmış Portakal Suyu", en: null }
+            description: { tr: null, en: null }
+            price: 200
+          - id: kucuk-su
+            name: { tr: "Küçük Su", en: null }
+            description: { tr: null, en: null }
+            price: 50
+          - id: soda
+            name: { tr: "Soda", en: null }
+            description: { tr: null, en: null }
+            price: 100
+          - id: kutu-icecekler
+            name: { tr: "Kutu İçecekler", en: null }
+            description: { tr: null, en: null }
+            price: 140
+
+      - id: sicak-icecekler
+        name: { tr: "Sıcak İçecekler", en: null }
+        items:
+          - id: cay
+            name: { tr: "Çay", en: null }
+            description: { tr: null, en: null }
+            price: 50
+          - id: turk-kahvesi
+            name: { tr: "Türk Kahvesi", en: null }
+            description: { tr: null, en: null }
+            price: 140
+          - id: filtre-kahve
+            name: { tr: "Filtre Kahve", en: null }
+            description: { tr: null, en: null }
+            price: 150
+          - id: espresso
+            name: { tr: "Espresso", en: null }
+            description: { tr: null, en: null }
+            price: 150
+          - id: latte
+            name: { tr: "Latte", en: null }
+            description: { tr: null, en: null }
+            price: 150
+          - id: americano
+            name: { tr: "Americano", en: null }
+            description: { tr: null, en: null }
+            price: 150
+
+categories:
+  - id: corbalar
+    name: { tr: "Çorbalar", en: null }
     items:
-      - id: urun-3
-        name: { tr: "[Ürün adı buraya gelecek]", en: null }
-        description: { tr: "[Ürün açıklaması buraya gelecek]", en: null }
-        price: { bulvar: null, terrapark: null }
-        branches: [bulvar, terrapark]
+      - id: kasarli-domates-corbasi
+        name: { tr: "Kaşarlı Domates Çorbası", en: null }
+        description: { tr: "Rendelenmiş domates ve kaşar ile içinizi ısıtacak sıcak bir lezzet.", en: null }
+        price: 220
+      - id: ezogelin-corbasi
+        name: { tr: "Ezogelin Çorbası", en: null }
+        description: { tr: "Kırmızı mercimek, domates, özel baharatlar ve kemik suyuyla hazırlanmış sıcak bir lezzet.", en: null }
+        price: 180
+
+  - id: baslangiclar
+    name: { tr: "Başlangıçlar", en: null }
+    items:
+      - id: cig-kofte
+        name: { tr: "Çiğ Köfte", en: null }
+        description: { tr: "Esmer ince bulgur, özel salça karışımı, baharatlar ve nar ekşisiyle hazırlanan; taze yeşilliklerle zenginleştirilmiş geleneksel lezzet.", en: null }
+        price: 200
+      - id: icli-kofte
+        name: { tr: "İçli Köfte", en: null }
+        description: { tr: "İnce bulgurla hazırlanan dış kaplamanın, özenle hazırlanmış cevizli kıymalı iç harçla buluştuğu geleneksel lezzet.", en: null }
+        price: 170
+      - id: kuru-patlican-dolmasi
+        name: { tr: "Kuru Patlıcan Dolması", en: null }
+        description: { tr: "Geleneksel usulde hazırlanan kuru patlıcanların, özel baharatlarla zenginleştirilmiş iç harçla doldurulmasıyla hazırlanır.", en: null }
+        price: 400
+      - id: kuru-cacik
+        name: { tr: "Kuru Cacık", en: null }
+        description: { tr: "Süzme yoğurt, salatalık ve aromatik dokunuşlarla hazırlanan serinletici lezzet.", en: null }
+        price: 170
+      - id: yogurt
+        name: { tr: "Yoğurt", en: null }
+        description: { tr: null, en: null }
+        price: 170
+
+  - id: salatalar
+    name: { tr: "Salatalar", en: null }
+    items:
+      - id: mevsim-salata
+        name: { tr: "Mevsim Salata", en: null }
+        description: { tr: "Mevsim yeşillikleri, taze domates ve salatalığın özel sosuyla buluştuğu hafif ve ferah bir lezzet.", en: null }
+        price: 190
+      - id: kasik-salata
+        name: { tr: "Kaşık Salata", en: null }
+        description: { tr: "İncecik doğranmış domates, soğan, salatalık ve maydanozun limon, nar ekşisi ve zeytinyağı ile harmanlandığı bol aromalı bir lezzet.", en: null }
+        price: 220
+      - id: gevurdagi-salatasi
+        name: { tr: "Gevurdağı Salatası", en: null }
+        description: { tr: "İncecik doğranmış domates, soğan, salatalığın; bol ceviz, nar ekşisi ve zeytinyağı ile buluştuğu, kendine özgü lezzetiyle öne çıkan salata.", en: null }
+        price: 250
+      - id: kebapname-fit-salata
+        name: { tr: "Kebapname Fit Salata", en: null }
+        description: { tr: "Taze mevsim yeşillikleri ve ızgara tavuk parçalarının özel salata sosuyla buluştuğu, hafif ve dengeli bir lezzet.", en: null }
+        price: 550
+
+  - id: donerler
+    name: { tr: "Dönerler", en: null }
+    items:
+      - id: sade-doner
+        name: { tr: "Sade Döner", en: null }
+        description: { tr: "150 gr döner eti pişirilerek servis edilir.", en: null }
+        price: 600
+      - id: yogurtlu-doner
+        name: { tr: "Yoğurtlu Döner", en: null }
+        description: { tr: "150 gr döner eti yoğurt eşliğinde, özel sosuyla servis edilir.", en: null }
+        price: 630
+      - id: iskender
+        name: { tr: "İskender", en: null }
+        description: { tr: "150 gr döner eti, özel sos ve kesme yoğurtla buluşur.", en: null }
+        price: 630
+      - id: pilav-ustu-doner
+        name: { tr: "Pilav Üstü Döner", en: null }
+        description: { tr: "Pilav üzerinde 150 gr döner eti, pide ve tereyağı eşliğinde servis edilir.", en: null }
+        price: 650
+      - id: doner-lokma
+        name: { tr: "Döner Lokma", en: null }
+        description: { tr: "150 gr döner etinin lavaş, özel sos ve tereyağıyla buluştuğu, yoğurt eşliğinde sunulan lezzet.", en: null }
+        price: 630
+      - id: sandvic-doner
+        name: { tr: "Sandviç Döner", en: null }
+        description: { tr: "80 gr döner eti; marul, domates ve özel sos ile sandviç ekmeği arasında servis edilir.", en: null }
+        price: 320
+    note: { tr: "Lezzetlerimiz pilav, tırnak pide veya lavaş, domates ve biber eşliğinde servis edilir.", en: null }
+
+  - id: kebaplar
+    name: { tr: "Kebaplar", en: null }
+    items:
+      - id: adana-kebap
+        name: { tr: "Adana Kebap", en: null }
+        description: { tr: "200 gr Adana kıyması, köz domates ve köz biber eşliğinde servis edilir.", en: null }
+        price: 620
+      - id: adana-lokma
+        name: { tr: "Adana Lokma", en: null }
+        description: { tr: "200 gr Adana kebabın özel sos, tereyağı ve yoğurtla buluştuğu lezzetli bir sunum.", en: null }
+        price: 650
+      - id: adana-yogurtlu
+        name: { tr: "Adana Yoğurtlu", en: null }
+        description: { tr: "Pide üzerinde servis edilen 200 gr Adana kebap, özel sos, tereyağı ve yoğurtla tamamlanır.", en: null }
+        price: 650
+      - id: adana-iskender
+        name: { tr: "Adana İskender", en: null }
+        description: { tr: "Pide üzerinde servis edilen 200 gr Adana kebap, özel sos, tereyağı ve kesme yoğurt eşliğinde servis edilir.", en: null }
+        price: 650
+      - id: adana-ezmeli
+        name: { tr: "Adana Ezmeli", en: null }
+        description: { tr: "Közlenmiş domates, biber ve soğan, özel sosla harmanlanır. 200 gr Adana kıyması; tereyağı ve rendelenmiş kaşarla tırnak pide eşliğinde sunulur.", en: null }
+        price: 700
+      - id: adana-alinazik
+        name: { tr: "Adana Alinazik", en: null }
+        description: { tr: "Közlenmiş patlıcanın tereyağı ve yoğurtla buluştuğu özel lezzet, 200 gr Adana kebap ve pide eşliğinde servis edilir.", en: null }
+        price: 700
+      - id: urfa-kebap
+        name: { tr: "Urfa Kebap", en: null }
+        description: { tr: "200 gr acısız Urfa kıyması, köz domates ve köz biber eşliğinde servis edilir.", en: null }
+        price: 620
+      - id: beyti-kebap
+        name: { tr: "Beyti Kebap", en: null }
+        description: { tr: "Maydanoz, sarımsak ve etle hazırlanan 250 gr Beyti kebap kıyması, özenle pişirilerek servis edilir.", en: null }
+        price: 770
+      - id: beyti-lokma
+        name: { tr: "Beyti Lokma", en: null }
+        description: { tr: "Maydanoz, sarımsak ve tereyağıyla hazırlanan 250 gr Beyti kebap kıyması; kesme yoğurt ve özel sos eşliğinde sunulur.", en: null }
+        price: 800
+      - id: citir-kebap
+        name: { tr: "Çıtır Kebap", en: null }
+        description: { tr: "200 gr Adana, 200 gr Urfa veya 150 gr döner seçenekleriyle hazırlanan kebap; yoğurt, Antep fıstığı, közlenmiş domates ve biberle servis edilir.", en: null }
+        price: 780
+      - id: kuzu-sis
+        name: { tr: "Kuzu Şiş", en: null }
+        description: { tr: "200 gr kuzu eti ve özel sosla hazırlanan şiş kebap özenle pişirilerek servis edilir.", en: null }
+        price: 800
+      - id: kuzu-sis-yogurtlu
+        name: { tr: "Kuzu Şiş Yoğurtlu", en: null }
+        description: { tr: "Pide üzerinde servis edilen 200 gr kuzu şiş kebap, özel sos, yoğurt ve tereyağıyla tamamlanır.", en: null }
+        price: 830
+      - id: kuzu-sis-alinazik
+        name: { tr: "Kuzu Şiş Alinazik", en: null }
+        description: { tr: "200 gr kuzu şiş kebap; közlenmiş patlıcan, tereyağı ve yoğurtla hazırlanan özel Alinazik eşliğinde servis edilir.", en: null }
+        price: 870
+      - id: kuzu-sis-ezmeli
+        name: { tr: "Kuzu Şiş Ezmeli", en: null }
+        description: { tr: "Közlenmiş domates, biber ve soğan, özel sosla harmanlanır. 200 gr kuzu şiş; tereyağı ve rendelenmiş kaşarla tırnak pide eşliğinde sunulur.", en: null }
+        price: 880
+      - id: tavuk-sis
+        name: { tr: "Tavuk Şiş", en: null }
+        description: { tr: "Özel sosla marine edilen 200 gr kemiksiz tavuk eti pişirilerek servis edilir.", en: null }
+        price: 580
+      - id: tavuk-incik-kanat
+        name: { tr: "Tavuk İncik Kanat", en: null }
+        description: { tr: "Özel sosla marine edilen 300 gr kemikli tavuk eti pişirilerek servis edilir.", en: null }
+        price: 580
+      - id: tavuk-sade-kanat
+        name: { tr: "Tavuk Sade Kanat", en: null }
+        description: { tr: "Özel sosla marine edilen 300 gr kemikli tavuk eti pişirilerek servis edilir.", en: null }
+        price: 620
+      - id: karisik-izgara
+        name: { tr: "1,5 Karışık Izgara", en: null }
+        description: { tr: "100 gr tavuk şiş, 100 gr kuzu şiş ve 100 gr Adana kebabın buluştuğu doyurucu bir ızgara şöleni, 1 adet fındık lahmacun ile servis edilir.", en: null }
+        price: 1000
+    note: { tr: "Lezzetlerimiz pilav, tırnak pide veya lavaş, domates ve biber eşliğinde servis edilir.", en: null }
+
+  - id: kofte-ve-balabanlar
+    name: { tr: "Köfte ve Balabanlar", en: null }
+    items:
+      - id: izgara-kofte
+        name: { tr: "Izgara Köfte", en: null }
+        description: { tr: "250 gr ızgara köfte pişirilerek eşlikçileriyle servis edilir.", en: null }
+        price: 520
+      - id: yogurtlu-izgara-kofte
+        name: { tr: "Yoğurtlu Izgara Köfte", en: null }
+        description: { tr: "250 gr ızgara köfte, pide üzerinde; yoğurt, özel sos ve tereyağı eşliğinde servis edilir.", en: null }
+        price: 550
+      - id: sandvic-kofte
+        name: { tr: "Sandviç Köfte", en: null }
+        description: { tr: "150 gr ızgara köfte, sandviç ekmeği arasında marul ve domates ile servis edilir.", en: null }
+        price: 300
+      - id: balaban-kofte
+        name: { tr: "Balaban Köfte", en: null }
+        description: { tr: "250 gr köftenin özel Balaban pidesi üzerinde; kemik suyu, domates, biber, sos ve tereyağı ile buluştuğu Eskişehir'in geleneksel lezzeti.", en: null }
+        price: 550
+      - id: balaban-sis
+        name: { tr: "Balaban Şiş", en: null }
+        description: { tr: "200 gr kuzu şiş, yoğurt ve özel Balaban pidesi; kemik suyu, domates, biber, sos ve tereyağı eşliğinde servis edilir.", en: null }
+        price: 830
+      - id: balaban-karisik
+        name: { tr: "Balaban Karışık", en: null }
+        description: { tr: "150 gr köfte ve 100 gr kuzu şişin özel Balaban pidesi üzerinde; kemik suyu, domates, biber, sos ve tereyağı ile sunulduğu zengin bir lezzet.", en: null }
+        price: 700
+
+  - id: durumler
+    name: { tr: "Dürümler", en: null }
+    items:
+      - id: adana-durum
+        name: { tr: "Adana Dürüm", en: null }
+        description: { tr: "200 gr Adana kıyması, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+        price: 620
+      - id: urfa-durum
+        name: { tr: "Urfa Dürüm", en: null }
+        description: { tr: "200 gr Urfa kıyması, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+        price: 620
+      - id: doner-durum
+        name: { tr: "Döner Dürüm", en: null }
+        description: { tr: "150 gr döner eti, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+        price: 600
+      - id: izgara-kofte-durum
+        name: { tr: "Izgara Köfte Dürüm", en: null }
+        description: { tr: "250 gr ızgara köfte, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+        price: 520
+      - id: tavuk-sis-durum
+        name: { tr: "Tavuk Şiş Dürüm", en: null }
+        description: { tr: "200 gr tavuk şiş, lavaş, marul ve domatesle hazırlanır; tercihe göre soğan eklenir.", en: null }
+        price: 580
+      - id: kuzu-sis-durum
+        name: { tr: "Kuzu Şiş Dürüm", en: null }
+        description: { tr: "200 gr kuzu şiş; lavaş, marul ve domates eşliğinde servis edilir; tercihe göre soğan eklenir.", en: null }
+        price: 820
+
+  - id: imza-lezzetler
+    name: { tr: "İmza Lezzetler", en: null }
+    items:
+      - id: kuzu-kaburga-kebap
+        name: { tr: "Kuzu Kaburga Kebap", en: null }
+        description: { tr: "300 gr kemikli kuzu kaburga özel baharatlarla harmanlanarak özenle pişirilir ve servis edilir.", en: null }
+        price: 840
+      - id: kuzu-pirzola
+        name: { tr: "Kuzu Pirzola", en: null }
+        description: { tr: "300 gr kemikli kuzu pirzola özel baharatlarla harmanlanarak özenle pişirilir ve servis edilir.", en: null }
+        price: 950
+      - id: kuzu-karski
+        name: { tr: "Kuzu Karski", en: null }
+        description: { tr: "250 gr yağsız kuzu sırt eti, özel baharat ve terbiyesiyle pişirilerek servis edilir.", en: null }
+        price: 1250
+      - id: dana-lokum
+        name: { tr: "Dana Lokum", en: null }
+        description: { tr: "250 gr dana bonfile özel terbiyesiyle pişirilerek, kaşarlı dilim ekmek ve mezeleriyle servis edilir.", en: null }
+        price: 1250
+      - id: patlican-kebabi
+        name: { tr: "Patlıcan Kebabı", en: null }
+        description: { tr: "250 gr acısız kebap kıyması, patlıcan ve özel baharatlarla pişirilerek servis edilir.", en: null }
+        price: 830
+      - id: kebapname-1-kisilik
+        name: { tr: "Kebapname 1 Kişilik", en: null }
+        description: { tr: "100 gr tavuk eti, 100 gr kuzu eti, 100 gr Adana kıyması, 100 gr köfte, fındık lahmacun ve parça yaprak dönerin bir araya geldiği özel Kebapname tabağı.", en: null }
+        price: 1400
+      - id: tepsi-kebabi-2-kisilik
+        name: { tr: "Tepsi Kebabı 2 Kişilik", en: null }
+        description: { tr: "200 gr tavuk eti, 200 gr kuzu eti, 100 gr Adana kıyması, 200 gr köfte, 70 gr döner ve boncuk kuşbaşı kaşarlı pide lezzetleriyle hazırlanan paylaşım tabağı.", en: null }
+        price: 2800
+      - id: kebapname-koz-kalbi-kuzu
+        name: { tr: "Kebapname Köz Kalbi (Kuzu)", en: null }
+        description: { tr: "200 gr kuzu eti ile köz patlıcan eşliğinde, tereyağı ile servis edilen özel kebap.", en: null }
+        price: 870
+      - id: kebapname-koz-kalbi-kebap
+        name: { tr: "Kebapname Köz Kalbi (Kebap)", en: null }
+        description: { tr: "200 gr kebap kıyması ile köz patlıcan eşliğinde, tereyağı ile servis edilen özel kebap.", en: null }
+        price: 700
+      - id: kiremitte-yaprak-ciger
+        name: { tr: "Kiremitte Yaprak Ciğer", en: null }
+        description: { tr: "200 gr dana ciğeri özel baharatlarla harmanlanarak kiremitte servis edilir.", en: null }
+        price: 600
+      - id: kebapname-citir-beyti
+        name: { tr: "Kebapname Çıtır Beyti", en: null }
+        description: { tr: "250 gr Beyti kebap kıyması çıtır haline getirilir, yoğurtlu patlıcan ve tereyağı eşliğinde servis edilir.", en: null }
+        price: 850
+      - id: yagli-kara
+        name: { tr: "Yağlı Kara", en: null }
+        description: { tr: "250 gr yağlı kuzu sırt özel terbiyesiyle pişirilerek servis edilir.", en: null }
+        price: 900
+      - id: domatesli-kebap
+        name: { tr: "Domatesli Kebap", en: null }
+        description: { tr: "200 gr acısız kebap kıyması, közlenmiş domateslerle ve biberle servis edilir.", en: null }
+        price: 700
+    note: { tr: "Lezzetlerimiz pilav, tırnak pide veya lavaş, domates ve biber eşliğinde servis edilir.", en: null }
+
+  - id: kiremitte-lezzetler
+    name: { tr: "Kiremitte Lezzetler", en: null }
+    items:
+      - id: kiremitte-kofte
+        name: { tr: "Kiremitte Köfte", en: null }
+        description: { tr: "250 gr köftenin kiremitte özel sosla buluştuğu lezzet.", en: null }
+        price: 550
+      - id: kiremitte-sis-konfor
+        name: { tr: "Kiremitte Şiş Konfor", en: null }
+        description: { tr: "200 gr kuzu etinin, domates ve biberin kiremitte özel sosla buluştuğu lezzet.", en: null }
+        price: 820
+      - id: kiremitte-tavuk-konfor
+        name: { tr: "Kiremitte Tavuk Konfor", en: null }
+        description: { tr: "200 gr kemiksiz tavuk etinin, domates ve biberin kiremitte özel sosla buluştuğu lezzet.", en: null }
+        price: 600
+    extras:   # ilaveler (ürün değil, bölümdeki ürünlere ilave)
+      - id: kiremitte-lezzetler-kasar
+        name: { tr: "Kaşar", en: null }
+        description: { tr: "Seçtiğiniz lezzetlere rendelenmiş kaşar peyniri eklenir.", en: null }
+        price: 80
+
+  - id: sac-kavurmalar
+    name: { tr: "Sac Kavurmalar", en: null }
+    items:
+      - id: sac-kavurma-dana-bonfile
+        name: { tr: "Sac Kavurma (Dana Bonfile)", en: null }
+        description: { tr: "200 gr dana bonfile eti, domates ve biberin tereyağı eşliğinde sacda kavrulduğu lezzet.", en: null }
+        price: 740
+      - id: kuzu-sac-kavurma
+        name: { tr: "Kuzu Sac Kavurma", en: null }
+        description: { tr: "200 gr kuzu eti, domates ve biberin tereyağı eşliğinde sacda kavrulduğu lezzet.", en: null }
+        price: 840
+      - id: tavuk-sac-kavurma
+        name: { tr: "Tavuk Sac Kavurma", en: null }
+        description: { tr: "200 gr tavuk eti, domates ve biberin tereyağı eşliğinde sacda kavrulduğu lezzet.", en: null }
+        price: 600
+    extras:   # ilaveler (ürün değil, bölümdeki ürünlere ilave)
+      - id: sac-kavurmalar-kasar
+        name: { tr: "Kaşar", en: null }
+        description: { tr: "Seçtiğiniz lezzetlere rendelenmiş kaşar peyniri eklenir.", en: null }
+        price: 80
+    note: { tr: "Lezzetlerimize isteğe bağlı soğan ve sarımsak ilave edilir.", en: null }
+
+  - id: lahmacun-ve-pideler
+    name: { tr: "Lahmacun & Pideler", en: null }
+    items:
+      - id: findik-lahmacun
+        name: { tr: "Fındık Lahmacun", en: null }
+        description: { tr: "50 gr lahmacun harcı ile hazırlanan ince hamurlu çıtır lezzet.", en: null }
+        price: 120
+      - id: lahmacun
+        name: { tr: "Lahmacun", en: null }
+        description: { tr: "150 gr lahmacun harcı ile hazırlanan ince hamurlu çıtır lezzet.", en: null }
+        price: 240
+      - id: ozel-antep-lahmacunu
+        name: { tr: "Özel Antep Lahmacunu", en: null }
+        description: { tr: "190 gr lahmacun harcı ile hazırlanan özel baharatlı ince hamurlu çıtır lezzet.", en: null }
+        price: 290
+      - id: kiymali-pide
+        name: { tr: "Kıymalı Pide", en: null }
+        description: { tr: "200 gr kıymalı harç ile hazırlanan çıtır pide.", en: null }
+        price: 420
+      - id: kasarli-pide
+        name: { tr: "Kaşarlı Pide", en: null }
+        description: { tr: "200 gr rendelenmiş kaşar ile hazırlanan çıtır pide.", en: null }
+        price: 470
+      - id: kusbasi-pide
+        name: { tr: "Kuşbaşı Pide", en: null }
+        description: { tr: "200 gr dana kuşbaşı, domates, biber ve özel baharatlarla hazırlanan çıtır pide.", en: null }
+        price: 570
+      - id: karisik-pide
+        name: { tr: "Karışık Pide", en: null }
+        description: { tr: "190 gr dana kuşbaşı et üzerine sucuk, pastırma ve kaşar ile hazırlanan çıtır pide.", en: null }
+        price: 620
+      - id: beyaz-peynirli-pide
+        name: { tr: "Beyaz Peynirli Pide", en: null }
+        description: { tr: "200 gr beyaz peynirin, yumurta, maydanoz ve rendelenmiş kaşarla harmanlanarak hazırlandığı pide.", en: null }
+        price: 420
+      - id: bahar-pidesi
+        name: { tr: "Bahar Pidesi", en: null }
+        description: { tr: "190 gr beyaz peynirin, yumurta, maydanoz ve rendelenmiş kaşarla harmanlandıktan sonra domates ve biber ile buluştuğu çıtır pide.", en: null }
+        price: 480
+      - id: sucuklu-kasarli-pide
+        name: { tr: "Sucuklu Kaşarlı Pide", en: null }
+        description: { tr: "150 gr rendelenmiş kaşar peynirinin sucuk ile buluştuğu çıtır pide.", en: null }
+        price: 600
+      - id: kebapname-special-pide
+        name: { tr: "Kebapname Special Pide", en: null }
+        description: { tr: "70 gr dana kavurma ve 100 gr kaşar ile hazırlanan susamlı kapalı pide.", en: null }
+        price: 650
+      - id: emirdag-pidesi
+        name: { tr: "Emirdağ Pidesi", en: null }
+        description: { tr: "Pide hamuru üzerinde tereyağı ve rafadan yumurta ile hazırlanan yöresel lezzet.", en: null }
+        price: 420
+      - id: pastirmali-kasarli-pide
+        name: { tr: "Pastırmalı Kaşarlı Pide", en: null }
+        description: { tr: "150 gr rendelenmiş kaşar peynirinin pastırma ile buluştuğu çıtır pide.", en: null }
+        price: 630
+      - id: bulut-pide-donerden
+        name: { tr: "Bulut Pide (Dönerden)", en: null }
+        description: { tr: "150 gr döner eti ve rendelenmiş kaşar peyniri ile hazırlanan susamlı kapalı pide.", en: null }
+        price: 650
+      - id: karisik-pizza-sarkuteri-pizza
+        name: { tr: "Karışık Pizza (Şarküteri Pizza)", en: null }
+        description: { tr: "190 gr kuşbaşı et üzerine sucuk, pastırma ve kaşar ile hazırlanan şarküteri pizza.", en: null }
+        price: 620
+      - id: adana-kraker
+        name: { tr: "Adana Kraker", en: null }
+        description: { tr: "Pide hamuru üzerinde 200 gr Adana kıymasıyla hazırlanan, acılı veya acısız tercih edilebilen çıtır lezzet.", en: null }
+        price: 650
+    extras:   # ilaveler (ürün değil, bölümdeki ürünlere ilave)
+      - id: lahmacun-ve-pideler-kasar
+        name: { tr: "Kaşar", en: null }
+        description: { tr: "Seçtiğiniz lezzetlere rendelenmiş kaşar peyniri eklenir.", en: null }
+        price: 80
+      - id: lahmacun-ve-pideler-yumurta-farki
+        name: { tr: "Yumurta Farkı", en: null }
+        description: { tr: "Seçtiğiniz lezzete yumurta ilave edilerek hazırlanır.", en: null }
+        price: 50
+
+  - id: tatlilar
+    name: { tr: "Tatlılar & Sütlü Tatlılar", en: null }
+    items:
+      - id: kunefe
+        name: { tr: "Künefe", en: null }
+        description: { tr: "Tel kadayıf arasında eriyen peynir, şerbet ve sıcak servisle buluşur. Fıstık ile servis edilir.", en: null }
+        price: 290
+      - id: havuc-dilim-baklava
+        name: { tr: "Havuç Dilim Baklava", en: null }
+        description: { tr: "El açması incecik hamuru, özel baklavalık tereyağı, bol Antep fıstığı ve özel şerbetiyle hazırlanan baklava.", en: null }
+        price: 300
+      - id: cevizli-ev-baklavasi
+        name: { tr: "Cevizli Ev Baklavası", en: null }
+        description: { tr: "İnce hamurlu, bol cevizli ve şerbetli ev baklavası.", en: null }
+        price: 250
+      - id: fistikli-tel-kadayif
+        name: { tr: "Fıstıklı Tel Kadayıf", en: null }
+        description: { tr: "Tel kadayıfın çıtır dokusu ve Antep fıstığının eşsiz lezzeti.", en: null }
+        price: 260
+      - id: soguk-baklava
+        name: { tr: "Soğuk Baklava", en: null }
+        description: { tr: "İncecik baklava katları, bol Antep fıstığı ve sütlü şerbetiyle hazırlanır, kakao ile servis edilir.", en: null }
+        price: 320
+      - id: kabak-tatlisi-mevsiminde
+        name: { tr: "Kabak Tatlısı (Mevsiminde)", en: null }
+        description: { tr: "Mevsiminde hazırlanan kabak tatlısı, geleneksel lezzetiyle servis edilir.", en: null }
+        price: 220
+      - id: firin-sutlac
+        name: { tr: "Fırın Sütlaç", en: null }
+        description: { tr: "Sütün ve pirincin geleneksel lezzetiyle hazırlanan, üzeri hafifçe kızarmış sütlü tatlı.", en: null }
+        price: 240
+      - id: supangle
+        name: { tr: "Supangle", en: null }
+        description: { tr: "Yoğun çikolata lezzetiyle hazırlanan, soğuk servis edilen sütlü tatlı.", en: null }
+        price: 240
+    extras:   # ilaveler (ürün değil, bölümdeki ürünlere ilave)
+      - id: tatlilar-kaymak-farki
+        name: { tr: "Kaymak Farkı", en: null }
+        description: { tr: "Tatlılarınıza kaymak ilavesiyle lezzet katın.", en: null }
+        price: 120
+      - id: tatlilar-kesme-maras-dondurma
+        name: { tr: "Kesme Maraş Dondurma", en: null }
+        description: { tr: "Tatlılarınıza Kesme Maraş dondurma ilavesiyle lezzet katın.", en: null }
+        price: 140
+
+  - id: mesrubatlar
+    name: { tr: "Meşrubatlar", en: null }
+    items:
+      - id: sise-kola
+        name: { tr: "Şişe Kola", en: null }
+        description: { tr: null, en: null }
+        price: 120
+      - id: sise-fanta
+        name: { tr: "Şişe Fanta", en: null }
+        description: { tr: null, en: null }
+        price: 120
+      - id: sise-sprite
+        name: { tr: "Şişe Sprite", en: null }
+        description: { tr: null, en: null }
+        price: 120
+      - id: cappy-meyve-suyu-cesitleri
+        name: { tr: "Cappy Meyve Suyu Çeşitleri", en: null }
+        description: { tr: null, en: null }
+        price: 140
+      - id: fuse-tea-cesitleri
+        name: { tr: "Fuse Tea Çeşitleri", en: null }
+        description: { tr: null, en: null }
+        price: 140
+      - id: ayran
+        name: { tr: "Ayran", en: null }
+        description: { tr: null, en: null }
+        price: 100
+      - id: eksi-ayran
+        name: { tr: "Ekşi Ayran", en: null }
+        description: { tr: null, en: null }
+        price: 120
+      - id: salgam
+        name: { tr: "Şalgam", en: null }
+        description: { tr: null, en: null }
+        price: 120
+      - id: sira
+        name: { tr: "Şıra", en: null }
+        description: { tr: null, en: null }
+        price: 160
+      - id: uzum-suyu
+        name: { tr: "Üzüm Suyu", en: null }
+        description: { tr: null, en: null }
+        price: 120
+      - id: limonata
+        name: { tr: "Limonata", en: null }
+        description: { tr: null, en: null }
+        price: 120
+      - id: su
+        name: { tr: "Su", en: null }
+        description: { tr: null, en: null }
+        price: 50
+      - id: soda
+        name: { tr: "Soda", en: null }
+        description: { tr: null, en: null }
+        price: 100
+      - id: kutu-icecekler
+        name: { tr: "Kutu İçecekler", en: null }
+        description: { tr: null, en: null }
+        price: 140
+
+  - id: sicak-icecekler
+    name: { tr: "Sıcak İçecekler", en: null }
+    items:
+      - id: cay
+        name: { tr: "Çay", en: null }
+        description: { tr: null, en: null }
+        price: 50
+      - id: turk-kahvesi
+        name: { tr: "Türk Kahvesi", en: null }
+        description: { tr: null, en: null }
+        price: 140
+      - id: granul-kahve
+        name: { tr: "Granül Kahve", en: null }
+        description: { tr: null, en: null }
+        price: 150

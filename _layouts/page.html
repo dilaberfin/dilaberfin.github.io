@@ -1,9 +1,24 @@
 ---
 layout: default
 ---
-<header class="page-header">
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- comment -%}
+  Şube menü sayfaları (section: menu + branch_id): başlık bandında "Şube seçimine dön" bağlantısı,
+  belirgin şube etiketi ve şube adını içeren h1 ("Kebapname Bulvar Menüsü") gösterilir.
+{%- endcomment -%}
+{%- assign heading = page.heading | default: page.title -%}
+{%- if page.section == "menu" and page.branch_id -%}
+  {%- assign mb = site.data.branches | where: "id", page.branch_id | first -%}
+  {%- assign selection = site.data.nav | where: "ref", "menu" | first -%}
+  {%- assign heading = t.menu.branch_menu_title | replace: "%s", mb.name -%}
+{%- endif %}
+<header class="page-header{% if mb %} page-header--branch{% endif %}">
   <div class="container">
-    <h1>{{ page.heading | default: page.title }}</h1>
+    {%- if mb %}
+    <p class="page-header__back"><a href="{{ selection.url[page.lang] | relative_url }}"><span aria-hidden="true">←</span> {{ t.menu.back_to_selection }}</a></p>
+    <p class="branch-badge">{% include icons/map-pin.svg %}<span class="branch-badge__label">{{ t.menu.branch_label }}</span> <span class="branch-badge__name">{{ mb.name }}</span></p>
+    {%- endif %}
+    <h1>{{ heading }}</h1>
     {%- if page.intro %}
     <p class="page-header__intro"><span class="placeholder">{{ page.intro }}</span></p>
     {%- endif %}

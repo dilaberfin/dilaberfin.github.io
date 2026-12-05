@@ -333,32 +333,125 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 
 .prose > :last-child { margin-bottom: 0; }
 
-/* Menü — şube sekmeleri */
-.branch-tabs { margin-bottom: var(--space-7); }
-.branch-tabs__list { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; border-bottom: 1px solid var(--c-line); }
-.branch-tabs__tab {
-  display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-2) var(--space-5);
-  color: var(--c-ink); text-decoration: none; font-weight: 600;
-  border-bottom: 3px solid transparent; margin-bottom: -1px;
+/* Menü — şube menü sayfası başlık bandı: geri bağlantısı ve belirgin şube etiketi */
+.page-header__back { margin: 0 0 var(--space-3); font-size: var(--fs-sm); }
+.page-header__back a {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px;
+  color: var(--c-cream); text-decoration: underline; text-underline-offset: 0.25em;
 }
-.branch-tabs__tab:hover { color: var(--c-rust); }
-.branch-tabs__tab[aria-selected="true"] { color: var(--c-rust); border-bottom-color: var(--c-rust); }
+.page-header__back a:hover { color: #fff; }
+.branch-badge {
+  display: inline-flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;
+  margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--c-gold-light); border-radius: 999px;
+  font-size: var(--fs-sm); color: var(--c-cream-light);
+}
+.branch-badge .icon { width: 1.1em; height: 1.1em; color: var(--c-gold-light); }
+.branch-badge__label { font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-gold-light); }
+.branch-badge__name { font-weight: 600; }
 
-.menu-panel + .menu-panel { margin-top: var(--space-8); }
-.menu-panel[hidden] { display: none; }
-.has-js .menu-panel + .menu-panel { margin-top: 0; }
-.menu-panel__title { text-align: center; }
-.has-js .menu-panel__title { /* sekme zaten şube adını gösteriyor */
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+/* Menü — kategori çubuğu: header'ın altına yapışır, dar ekranda yatay kaydırılır */
+.category-nav {
+  position: sticky; top: var(--header-h); z-index: 40;
+  margin: 0 calc(var(--gutter) * -1) var(--space-6);
+  padding-inline: var(--gutter);
+  background: var(--c-cream);
+  border-bottom: 1px solid var(--c-line);
 }
-.menu-category + .menu-category { margin-top: var(--space-7); }
-.menu-category__title { padding-bottom: var(--space-3); border-bottom: 1px solid var(--c-gold); }
+/* Kayan kategori kutusu: oklar bunun kenarlarına konur */
+.category-nav__scroll { position: relative; }
+.category-nav__list {
+  position: relative; /* JS: bağlantı konumları bu kutuya göre ölçülür */
+  display: flex; gap: var(--space-1);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none; /* kaydırma çubuğu gizli: oklar, parmak ve tekerlekle kayar */
+  padding-block: var(--space-1);
+}
+.category-nav__list::-webkit-scrollbar { display: none; } /* Safari, eski Chrome */
+.category-nav__link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3);
+  white-space: nowrap; color: var(--c-ink); text-decoration: none;
+  font-size: var(--fs-sm); font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.category-nav__link:hover { color: var(--c-rust); }
+.category-nav__link[aria-current="true"] { color: var(--c-rust); border-bottom-color: var(--c-rust); }
+.category-nav__link:focus-visible { outline-offset: -3px; } /* kaydırma kutusunda kesilmesin */
+/* Kaydırma okları (JS ekler): sadece o yönde gizli kategori varsa görünür; altında krem solma */
+.category-nav__arrow {
+  position: absolute; top: 0; bottom: 1px; z-index: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3rem; padding: 0; border: 0; cursor: pointer;
+  color: var(--c-rust);
+}
+.category-nav__arrow[hidden] { display: none; }
+.category-nav__arrow--prev { left: 0; justify-content: flex-start; padding-left: var(--space-2);
+  background: linear-gradient(to right, var(--c-cream) 55%, rgba(239, 227, 208, 0)); }
+.category-nav__arrow--next { right: 0; justify-content: flex-end; padding-right: var(--space-2);
+  background: linear-gradient(to left, var(--c-cream) 55%, rgba(239, 227, 208, 0)); }
+.category-nav__arrow .icon {
+  width: 2rem; height: 2rem; padding: 0.3125rem; box-sizing: border-box;
+  background: var(--c-cream-light); border: 1px solid rgba(132, 63, 38, 0.45); border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(37, 40, 42, 0.15);
+}
+.category-nav__arrow:hover .icon { background: var(--c-rust); color: var(--c-cream-light); border-color: var(--c-rust); }
+.category-nav__arrow { width: 3.5rem; }
+.category-nav__list { scroll-behavior: smooth; scroll-padding-inline: 3rem; } /* odaklanan kategori okların altında kalmasın */
+/* Dar ekran (480px altı): oklar daha küçük, kategorilere daha çok yer */
+@media (max-width: 29.99em) {
+  .category-nav__arrow { width: 2.5rem; }
+  .category-nav__arrow .icon { width: 1.75rem; height: 1.75rem; padding: 0.25rem; }
+  .category-nav__list { scroll-padding-inline: 2.25rem; }
+}
+
+/* Menü — kategoriler ve ürünler */
+.menu-category { scroll-margin-top: 3.75rem; } /* yapışkan kategori çubuğunun altında kalmasın */
+.menu-category + .menu-category { margin-top: var(--space-8); }
+.menu-category__title { font-size: var(--fs-h3); padding-bottom: var(--space-3); margin-bottom: var(--space-5); border-bottom: 1px solid var(--c-gold); }
 .menu-items { display: grid; gap: var(--space-5); }
-.menu-item__row { display: flex; align-items: baseline; gap: var(--space-3); }
-.menu-item__name { font-weight: 600; }
-.menu-item__dots { flex: 1; border-bottom: 1px dotted rgba(37, 40, 42, 0.35); transform: translateY(-0.3em); min-width: 1.5rem; }
+.menu-item {
+  display: grid; grid-template-columns: minmax(0, auto) 1fr auto; align-items: baseline;
+  column-gap: var(--space-3);
+}
+.menu-item__name { font-weight: 600; overflow-wrap: anywhere; }
+.menu-item__dots { border-bottom: 1px dotted rgba(37, 40, 42, 0.35); min-width: 1rem; }
 .menu-item__price { font-weight: 600; color: var(--c-rust); white-space: nowrap; }
-.menu-item__desc { margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--c-ink-soft); }
+.menu-item__desc { grid-column: 1 / -1; margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--c-ink-soft); max-width: 60ch; }
+
+/* İlave seçenekler ve bölüm notu: ürünlerden ayrı, açık zeminli kutu */
+.menu-extras {
+  margin-top: var(--space-6); padding: var(--space-4) var(--space-5);
+  background: var(--c-cream-light); border-left: 3px solid var(--c-gold); border-radius: var(--radius);
+}
+.menu-extras__title {
+  font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink-soft); margin-bottom: var(--space-3);
+}
+.menu-items--extras { gap: var(--space-3); }
+.menu-items--extras .menu-item__name { font-weight: 500; }
+.menu-note {
+  margin: var(--space-5) 0 0; max-width: none;
+  font-size: var(--fs-sm); font-style: italic; color: var(--c-ink-soft);
+  padding-left: var(--space-4); border-left: 3px solid var(--c-line);
+}
+.menu-empty { text-align: center; margin-inline: auto; }
+
+/* Yüzen "Başa dön" düğmesi (back-to-top.html) */
+.to-top {
+  position: fixed; z-index: 45;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--c-rust); color: var(--c-cream-light);
+  box-shadow: 0 4px 14px rgba(37, 40, 42, 0.28);
+  text-decoration: none;
+  transition: opacity var(--ease), visibility var(--ease), background-color var(--ease), transform var(--ease);
+}
+.to-top:hover { background: var(--c-rust-dark); color: #fff; transform: translateY(-2px); }
+.to-top .icon { width: 1.375rem; height: 1.375rem; }
+.has-js .to-top:not(.is-visible) { opacity: 0; visibility: hidden; transform: translateY(8px); }
+@media (min-width: 64em) { .to-top { right: var(--space-6); bottom: var(--space-6); } }
 
 /* 8. Erişilebilirlik yardımcıları ----------------------------------------- */
 .skip-link {

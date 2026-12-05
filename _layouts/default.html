@@ -11,6 +11,9 @@
     {{ content }}
   </main>
   {% include footer.html %}
-  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {%- if page.back_to_top %}
+  {% include back-to-top.html %}
+  {%- endif %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

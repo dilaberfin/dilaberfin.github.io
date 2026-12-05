@@ -24,3 +24,6 @@ Thumbs.db
 # Gizli ayarlar (repoya asla girmemeli)
 .env
 .env.*
+
+# Orijinal menü dosyaları (sadece yerelde)
+*.pdf

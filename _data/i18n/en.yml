@@ -1,6 +1,7 @@
 # UI strings (English) — skeleton. Fill in and add "en" to `languages` in _config.yml when ready.
 lang_name: English
 skip_link: Skip to content
+back_to_top: Back to top
 logo_home: "Kebapname, home page"
 nav_label: Main menu
 menu_open: Open menu
@@ -39,8 +40,21 @@ meta:
   og_locale: en_US
   og_image_alt: "Kebapname logo with the Bulvar and Terrapark branch names"
 menu:
-  choose_branch: Choose a branch
   categories: Categories
+  # %s is replaced with the branch name
+  selection_title: Which branch's menu would you like to see?
+  back_to_selection: Back to branch selection
+  branch_label: Branch
+  branch_menu_title: "%s Menu"
+  page_title: "Menu · %s"
+  page_description: "Menu and prices of %s."
+  category_nav: "%s menu categories"
+  scroll_prev: Show previous categories
+  scroll_next: Show next categories
+  extras: Add-ons
+  price: Price
+  currency_name: Turkish lira
+  coming_soon: "[This branch's menu is coming soon]"
 footer:
   branches: Our branches
   follow: Follow us

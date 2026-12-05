@@ -1,29 +1,81 @@
 {%- comment -%}
   Bir şubenin menüsünü listeler. Kullanım: {% include menu-list.html branch="bulvar" %}
+
+  Veri: _data/menu.yml
+  - categories: ortak menü (kendi listesi olmayan şubeler için; şu an Bulvar)
+  - branches.<şube>.categories: şubenin kendi tam listesi (şu an Terrapark); varsa ortak liste yerine kullanılır
+  - branches.<şube>.ready: false → menü yerine "yakında" yer tutucusu
+  - branches.<şube>.unavailable: [ürün-id, ...] → bu şubede gösterilmez
+  - branches.<şube>.prices: { ürün-id: fiyat } → bu şubede farklı fiyat
+
+  Dil: ad/açıklama/not için sayfanın dilindeki alan kullanılır.
+  - Açıklama ve not o dilde yoksa gösterilmez (Türkçeye düşmez).
+  - Ad o dilde yoksa varsayılan dildeki ad, lang niteliğiyle gösterilir (ekran okuyucu doğru telaffuz eder).
+
+  Her şubenin menüsü kendi sayfasında (/menu/bulvar/, /menu/terrapark/); kategori bağlantıları #corbalar gibi.
+  Başlık seviyeleri: sayfa h1 (şube menüsü) → kategori h2 → ilaveler h3.
 {%- endcomment -%}
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- assign lang = page.lang -%}
+{%- assign dl = site.default_lang -%}
 {%- assign menu = site.data.menu -%}
-{%- for cat in menu.categories %}
-  {%- assign items = cat.items | where_exp: "i", "i.branches contains include.branch" %}
-  {%- if items.size > 0 %}
-  {%- assign cat_name = cat.name[lang] | default: cat.name.tr %}
-  <section class="menu-category" id="{{ include.branch }}-{{ cat.id }}" aria-labelledby="{{ include.branch }}-{{ cat.id }}-title">
-    <h3 class="menu-category__title" id="{{ include.branch }}-{{ cat.id }}-title">{{ cat_name }}</h3>
-    <ul class="menu-items">
-      {%- for item in items %}
-      {%- assign price = item.price[include.branch] %}
-      {%- assign desc = item.description[lang] | default: item.description.tr %}
-      <li class="menu-item">
-        <div class="menu-item__row">
-          <span class="menu-item__name">{{ item.name[lang] | default: item.name.tr }}</span>
-          <span class="menu-item__dots" aria-hidden="true"></span>
-          <span class="menu-item__price">{% if price %}{{ price }} {{ menu.currency }}{% else %}<span class="placeholder">{{ t.missing.price }}</span>{% endif %}</span>
-        </div>
-        {%- if desc %}<p class="menu-item__desc">{{ desc }}</p>{% endif %}
-      </li>
+{%- assign cfg = menu.branches[include.branch] -%}
+{%- comment -%} Şubenin kendi listesi varsa onu, yoksa ortak listeyi kullan {%- endcomment -%}
+{%- assign cats = cfg.categories | default: menu.categories -%}
+{%- assign br = site.data.branches | where: "id", include.branch | first -%}
+
+{%- if cfg.ready != true %}
+<p class="menu-empty"><span class="placeholder">{{ t.menu.coming_soon }}</span></p>
+{%- else %}
+
+{%- comment -%} Kaydırma okları site.js tarafından eklenir (JS yoksa çubuk yine parmakla/tekerlekle kayar) {%- endcomment %}
+<nav class="category-nav" aria-label="{{ t.menu.category_nav | replace: '%s', br.name }}" data-category-nav
+     data-label-prev="{{ t.menu.scroll_prev }}" data-label-next="{{ t.menu.scroll_next }}">
+  <div class="category-nav__scroll">
+  <ul class="category-nav__list">
+    {%- for cat in cats %}
+    {%- assign shown = 0 %}{% for item in cat.items %}{% unless cfg.unavailable contains item.id %}{% assign shown = shown | plus: 1 %}{% endunless %}{% endfor %}
+    {%- if shown > 0 %}
+    <li><a class="category-nav__link" href="#{{ cat.id }}">{% if cat.name[lang] %}{{ cat.name[lang] }}{% else %}<span lang="{{ dl }}">{{ cat.name[dl] }}</span>{% endif %}</a></li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+  </div>
+</nav>
+
+{%- for cat in cats %}
+{%- assign shown = 0 %}{% for item in cat.items %}{% unless cfg.unavailable contains item.id %}{% assign shown = shown | plus: 1 %}{% endunless %}{% endfor %}
+{%- if shown > 0 %}
+<section class="menu-category" id="{{ cat.id }}" aria-labelledby="{{ cat.id }}-baslik">
+  <h2 class="menu-category__title" id="{{ cat.id }}-baslik">{% if cat.name[lang] %}{{ cat.name[lang] }}{% else %}<span lang="{{ dl }}">{{ cat.name[dl] }}</span>{% endif %}</h2>
+
+  <ul class="menu-items">
+    {%- for item in cat.items %}
+    {%- unless cfg.unavailable contains item.id %}
+    {% include menu-item.html item=item %}
+    {%- endunless %}
+    {%- endfor %}
+  </ul>
+
+  {%- assign extras_shown = 0 %}{% for item in cat.extras %}{% unless cfg.unavailable contains item.id %}{% assign extras_shown = extras_shown | plus: 1 %}{% endunless %}{% endfor %}
+  {%- if extras_shown > 0 %}
+  <div class="menu-extras" role="group" aria-labelledby="{{ cat.id }}-ilave">
+    <h3 class="menu-extras__title" id="{{ cat.id }}-ilave">{{ t.menu.extras }}</h3>
+    <ul class="menu-items menu-items--extras">
+      {%- for item in cat.extras %}
+      {%- unless cfg.unavailable contains item.id %}
+      {% include menu-item.html item=item %}
+      {%- endunless %}
       {%- endfor %}
     </ul>
-  </section>
+  </div>
   {%- endif %}
+
+  {%- if cat.note[lang] %}
+  <p class="menu-note">{{ cat.note[lang] }}</p>
+  {%- endif %}
+
+</section>
+{%- endif %}
 {%- endfor %}
+{%- endif %}
