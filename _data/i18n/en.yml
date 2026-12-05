@@ -35,6 +35,20 @@ missing:
   branch_summary: "[Branch introduction coming soon]"
   branch_heading: "[Branch heading coming soon]"
   branch_body: "[Text about the branch's atmosphere, seating and features coming soon]"
+home:
+  # Home page banner — translation to be added
+  slogan: null
+  lead: null
+  intro:
+    title: null
+    text: null
+    image_alt: null
+  values:
+    title: null
+    items:
+      - { title: null, text: null }
+      - { title: null, text: null }
+      - { title: null, text: null }
 meta:
   default_description: "[Site description (for search engines) coming soon]"
   og_locale: en_US

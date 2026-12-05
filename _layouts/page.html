@@ -3,11 +3,11 @@ layout: default
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- comment -%}
-  Şube menü sayfaları (section: menu + branch_id): başlık bandında "Şube seçimine dön" bağlantısı,
+  Şube menü sayfaları (menu_page: true + branch_id): başlık bandında "Şube seçimine dön" bağlantısı,
   belirgin şube etiketi ve şube adını içeren h1 ("Kebapname Bulvar Menüsü") gösterilir.
 {%- endcomment -%}
 {%- assign heading = page.heading | default: page.title -%}
-{%- if page.section == "menu" and page.branch_id -%}
+{%- if page.menu_page and page.branch_id -%}
   {%- assign mb = site.data.branches | where: "id", page.branch_id | first -%}
   {%- assign selection = site.data.nav | where: "ref", "menu" | first -%}
   {%- assign heading = t.menu.branch_menu_title | replace: "%s", mb.name -%}

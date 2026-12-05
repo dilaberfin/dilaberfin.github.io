@@ -1,7 +1,9 @@
 # Ana menü. key → _data/i18n/<dil>.yml içindeki nav.<key> metni; ref → sayfa front matter'ındaki ref.
+# branch → şube: metin _data/branches.yml'deki short_name'den gelir ("Bulvar"); diğer öğelerle aynı görünür.
 # url: her dil için ayrı adres (İngilizce eklenince en: satırları doldurulacak).
 - { key: home,     ref: home,     url: { tr: /,          en: /en/ } }
-- { key: branches, ref: branches, url: { tr: /subeler/,  en: /en/branches/ } }
+- { branch: bulvar,    ref: branch-bulvar,    url: { tr: /bulvar/,    en: /en/bulvar/ } }
+- { branch: terrapark, ref: branch-terrapark, url: { tr: /terrapark/, en: /en/terrapark/ } }
 - { key: menu,     ref: menu,     url: { tr: /menu/,     en: /en/menu/ } }
 - { key: about,    ref: about,    url: { tr: /hakkinda/, en: /en/about/ } }
 - { key: contact,  ref: contact,  url: { tr: /iletisim/, en: /en/contact/ } }

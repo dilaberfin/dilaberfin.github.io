@@ -14,6 +14,7 @@ permalink: pretty
 # Bir sayfayı haritadan çıkarmak için front matter'a `sitemap: false` yazın.
 plugins:
   - jekyll-sitemap
+  - jekyll-redirect-from   # sayfaya `redirect_from: /eski/adres/` yazınca eski adresten yönlendirme sayfası üretir
 markdown: kramdown
 
 defaults:
@@ -30,4 +31,5 @@ exclude:
   - Gemfile.lock
   - vendor
   - "KEBAPNAME LOGOLAR-SVG"
+  - Kebapname   # orijinal fotoğraflar (siteye kopyalanmaz)
   - "*.pdf"

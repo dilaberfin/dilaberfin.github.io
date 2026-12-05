@@ -34,16 +34,24 @@
 
 /* 2. Tasarım değişkenleri -------------------------------------------------- */
 :root {
-  /* Renkler — Pantone yaklaşık karşılıkları; resmi değerler gelince güncelleyin */
-  --c-rust: #843F26;        /* Pantone 7599 C — birincil */
-  --c-rust-dark: #6A3220;   /* hover */
-  --c-cream: #EFE3D0;       /* Pantone 9225 C — zemin */
-  --c-cream-light: #F7F1E7; /* açık yüzey (kart) */
-  --c-ink: #25282A;         /* Pantone 426 C — metin, koyu bölüm */
-  --c-ink-soft: #4A4D4F;    /* ikincil metin (krem üstünde ~7.5:1) */
-  --c-gold: #8B6F47;        /* Pantone 874 C — SADECE dekor / büyük metin */
-  --c-gold-light: #C9AE7E;  /* koyu zemin üstünde altın vurgu */
-  --c-line: rgba(37, 40, 42, 0.15);
+  /* RENKLER — sitenin bütün renkleri buradan yönetilir.
+     Marka renkleri: KEBAPNAME-RENKLER.pdf ("Renk Paleti V1"); logolarla da uyumlu. */
+  --c-rust: #B33D26;        /* Köz Kırmızısı · Pantone 7599 C — butonlar, CTA bandı, vurgular */
+  --c-cream: #EFE6D8;       /* Kireçtaşı Kremi · Pantone 9225 C — zemin */
+  --c-ink: #25282A;         /* Bazalt Siyahı · Pantone 426 C — metin, koyu bölümler */
+  --c-gold: #8B6F4E;        /* Pirinç · Pantone 874 C — süs, çizgi, açık zeminde odak çerçevesi */
+
+  /* Türetilmiş tonlar (PDF'te yok; erişilebilirlik ve arayüz için) */
+  --c-rust-text: #9E3520;   /* küçük metin (bağlantı, fiyat, seçili kategori): krem üstünde 5.7:1 (PDF kırmızısı 4.7:1, sınırda) */
+  --c-rust-dark: #8F3020;   /* buton/düğme üzerine gelince: açık krem yazıyla 7.2:1 */
+  --c-cream-light: #F7F1E7; /* kart ve kutu zemini */
+  --c-ink-soft: #4A4D4F;    /* ikincil metin: krem üstünde 6.9:1 */
+  --c-gold-light: #C9AE7E;  /* koyu zeminde altın vurgu ve odak çerçevesi: koyu üstünde 7:1 */
+  --c-muted-on-ink: #CFC4B3;/* koyu zeminde sönük metin (footer telif): 8.6:1 */
+  --c-placeholder-bg: #E6D7C0; /* görsel yer tutucu zemini */
+  --c-banner-from: #2E3133; /* banner gradyanı (fotoğraf gelene kadar): koyunun açık ucu */
+  --c-banner-to: #3A2219;   /* banner gradyanı: kırmızıya kayan koyu uç */
+  --c-line: color-mix(in srgb, var(--c-ink) 15%, transparent);
 
   --font-serif: "Sabon", "EB Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -64,7 +72,7 @@
   --container-narrow: 48rem;
 
   --radius: 3px;
-  --shadow: 0 1px 2px rgba(37, 40, 42, 0.06), 0 8px 24px rgba(37, 40, 42, 0.06);
+  --shadow: 0 1px 2px color-mix(in srgb, var(--c-ink) 6%, transparent), 0 8px 24px color-mix(in srgb, var(--c-ink) 6%, transparent);
   --focus: 3px solid var(--c-gold);
   --header-h: 4.5rem;
   --ease: 200ms ease;
@@ -97,13 +105,14 @@ h3 { font-size: var(--fs-h3); }
 p { margin: 0 0 var(--space-4); max-width: 68ch; }
 .text-center p { margin-inline: auto; }
 ul { margin: 0; padding: 0; list-style: none; }
-a { color: var(--c-rust); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a { color: var(--c-rust-text); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 
 /* Görünür klavye odağı — kaldırmayın */
 :focus-visible { outline: var(--focus); outline-offset: 3px; border-radius: 2px; }
 /* Koyu ve pas renkli zeminlerde açık altın odak çerçevesi (koyu 6.9:1, pas 3.6:1) */
-.site-header, .banner, .page-header, .cta, .site-footer { --focus: 3px solid var(--c-gold-light); }
+.site-header, .banner, .page-header, .site-footer { --focus: 3px solid var(--c-gold-light); }
+.cta { --focus: 3px solid var(--c-cream-light); } /* kırmızı zeminde açık altın 2.7:1 kalıyordu; açık krem 5.2:1 */
 
 /* 4. Düzen ----------------------------------------------------------------- */
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
@@ -119,6 +128,13 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 @media (min-width: 52em) { .grid--3 { grid-template-columns: repeat(3, 1fr); } }
 
 .split { display: grid; gap: var(--space-7); align-items: center; }
+/* Metin + isteğe bağlı fotoğraf. Fotoğraf yokken tek sütun (ortalanmış), varken masaüstünde iki sütun */
+.media-split { display: grid; gap: var(--space-7); align-items: center; }
+.media-split__media { margin: 0; }
+.media-split__media img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+@media (min-width: 52em) { .media-split--with-media { grid-template-columns: 3fr 2fr; } }
+.media-split--with-media .ornament { margin-left: 0; }
+.intro-text { max-width: 54ch; } /* rahat okunan satır uzunluğu (~65 karakter) */
 @media (min-width: 52em) { .split { grid-template-columns: 3fr 2fr; } }
 
 /* 5. Bileşenler ------------------------------------------------------------ */
@@ -153,7 +169,7 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
   display: none; /* JS yoksa buton gizli, menü açık kalır */ align-items: center; gap: var(--space-2);
   min-height: 44px; padding: 0 var(--space-3);
   background: transparent; color: var(--c-cream);
-  border: 1px solid rgba(239, 227, 208, 0.4); border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--c-cream) 40%, transparent); border-radius: var(--radius);
   font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
 }
 .has-js .nav-toggle { display: inline-flex; }
@@ -161,11 +177,11 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 .nav-toggle[aria-expanded="true"] .icon--close { display: block; }
 
 /* Mobil menü: JS çalışınca .has-js eklenir; JS yoksa menü her zaman görünür ve satıra sarılır */
-@media (max-width: 51.99em) {
+@media (max-width: 63.99em) { /* 6 öğeli menü 1024px altında tek satıra sığmıyor */
   .has-js .site-nav {
     position: absolute; inset: 100% 0 auto 0;
     background: var(--c-ink); padding: var(--space-4) var(--gutter) var(--space-6);
-    border-top: 1px solid rgba(239, 227, 208, 0.15);
+    border-top: 1px solid color-mix(in srgb, var(--c-cream) 15%, transparent);
   }
   .has-js .site-nav:not(.is-open) { display: none; }
   .has-js .site-nav__list { flex-direction: column; gap: 0; }
@@ -182,7 +198,7 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
 }
-@media (min-width: 52em) {
+@media (min-width: 64em) {
   .nav-toggle { display: none !important; }
   .site-nav { display: flex; align-items: center; gap: var(--space-6); }
 }
@@ -201,8 +217,8 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 }
 .btn:hover { background: var(--c-rust-dark); border-color: var(--c-rust-dark); color: #fff; text-decoration: none; }
 .btn .icon { width: 1.1em; height: 1.1em; }
-.btn--outline { background: transparent; color: var(--c-rust); }
-.btn--outline:hover { background: var(--c-rust); color: var(--c-cream-light); }
+.btn--outline { background: transparent; color: var(--c-rust-text); border-color: var(--c-rust-text); }
+.btn--outline:hover { background: var(--c-rust); border-color: var(--c-rust); color: var(--c-cream-light); }
 .btn--light { background: var(--c-cream); color: var(--c-ink); border-color: var(--c-cream); }
 .btn--light:hover { background: #fff; border-color: #fff; color: var(--c-ink); }
 .btn--ghost-light { background: transparent; color: var(--c-cream); border-color: var(--c-cream); }
@@ -233,17 +249,17 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 .media-placeholder {
   display: grid; place-items: center; aspect-ratio: 16 / 10; padding: var(--space-4);
   background:
-    repeating-linear-gradient(45deg, transparent 0 14px, rgba(139, 111, 71, 0.08) 14px 15px),
-    #E6D7C0;
+    repeating-linear-gradient(45deg, transparent 0 14px, color-mix(in srgb, var(--c-gold) 8%, transparent) 14px 15px),
+    var(--c-placeholder-bg);
   color: var(--c-ink-soft); font-size: var(--fs-sm); font-style: italic; text-align: center;
-  border: 1px dashed rgba(37, 40, 42, 0.3);
+  border: 1px dashed color-mix(in srgb, var(--c-ink) 30%, transparent);
 }
 .media-placeholder--portrait { aspect-ratio: 4 / 5; }
 
 /* Metin yer tutucu — içerik gelince .placeholder span'leri kaldırılır */
 .placeholder {
   font-style: italic;
-  text-decoration: underline dashed rgba(132, 63, 38, 0.5);
+  text-decoration: underline dashed color-mix(in srgb, var(--c-rust) 50%, transparent);
   text-underline-offset: 0.25em;
 }
 
@@ -279,11 +295,11 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 }
 .banner__media {
   position: absolute; inset: 0; z-index: -1;
-  /* Fotoğraf gelince: background: linear-gradient(rgba(37,40,42,.55), rgba(37,40,42,.75)), url("../images/banner.webp") center / cover; */
+  /* Fotoğraf gelince: background: linear-gradient(rgba(37,40,42,.55), color-mix(in srgb, var(--c-ink) 75%, transparent)), url("../images/banner.webp") center / cover; */
   background:
-    repeating-linear-gradient(45deg, transparent 0 22px, rgba(201, 174, 126, 0.06) 22px 23px),
-    repeating-linear-gradient(-45deg, transparent 0 22px, rgba(201, 174, 126, 0.06) 22px 23px),
-    linear-gradient(160deg, #2E3133, var(--c-ink) 60%, #3A2219);
+    repeating-linear-gradient(45deg, transparent 0 22px, color-mix(in srgb, var(--c-gold-light) 6%, transparent) 22px 23px),
+    repeating-linear-gradient(-45deg, transparent 0 22px, color-mix(in srgb, var(--c-gold-light) 6%, transparent) 22px 23px),
+    linear-gradient(160deg, var(--c-banner-from), var(--c-ink) 60%, var(--c-banner-to));
 }
 .banner__inner { max-width: 52rem; }
 .banner__mark { width: 4.5rem; height: auto; margin-bottom: var(--space-5); }
@@ -298,7 +314,7 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 }
 .page-header h1 { color: var(--c-cream-light); margin-bottom: var(--space-3); }
 .page-header__intro { font-size: var(--fs-lg); margin: 0; }
-.page-header .placeholder, .banner .placeholder, .cta .placeholder { text-decoration-color: rgba(239, 227, 208, 0.5); }
+.page-header .placeholder, .banner .placeholder, .cta .placeholder { text-decoration-color: color-mix(in srgb, var(--c-cream) 50%, transparent); }
 
 /* CTA (şablondaki #cta) */
 .cta { background: var(--c-rust); color: var(--c-cream-light); padding-block: var(--section-y); }
@@ -319,8 +335,8 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 .site-footer__social a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
 .site-footer__legal {
   margin: var(--space-7) 0 0; padding-top: var(--space-5); max-width: none;
-  border-top: 1px solid rgba(239, 227, 208, 0.15);
-  font-size: 0.8125rem; color: #CFC4B3; /* ink üstünde 8.6:1 */
+  border-top: 1px solid color-mix(in srgb, var(--c-cream) 15%, transparent);
+  font-size: 0.8125rem; color: var(--c-muted-on-ink);
 }
 /* Dokunma alanını büyüt, satır yüksekliğini değiştirme (padding + eşit negatif margin) */
 .site-footer__legal a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; }
@@ -374,8 +390,8 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
   font-size: var(--fs-sm); font-weight: 600;
   border-bottom: 3px solid transparent;
 }
-.category-nav__link:hover { color: var(--c-rust); }
-.category-nav__link[aria-current="true"] { color: var(--c-rust); border-bottom-color: var(--c-rust); }
+.category-nav__link:hover { color: var(--c-rust-text); }
+.category-nav__link[aria-current="true"] { color: var(--c-rust-text); border-bottom-color: var(--c-rust); }
 .category-nav__link:focus-visible { outline-offset: -3px; } /* kaydırma kutusunda kesilmesin */
 /* Kaydırma okları (JS ekler): sadece o yönde gizli kategori varsa görünür; altında krem solma */
 .category-nav__arrow {
@@ -386,13 +402,13 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 }
 .category-nav__arrow[hidden] { display: none; }
 .category-nav__arrow--prev { left: 0; justify-content: flex-start; padding-left: var(--space-2);
-  background: linear-gradient(to right, var(--c-cream) 55%, rgba(239, 227, 208, 0)); }
+  background: linear-gradient(to right, var(--c-cream) 55%, color-mix(in srgb, var(--c-cream) 0%, transparent)); }
 .category-nav__arrow--next { right: 0; justify-content: flex-end; padding-right: var(--space-2);
-  background: linear-gradient(to left, var(--c-cream) 55%, rgba(239, 227, 208, 0)); }
+  background: linear-gradient(to left, var(--c-cream) 55%, color-mix(in srgb, var(--c-cream) 0%, transparent)); }
 .category-nav__arrow .icon {
   width: 2rem; height: 2rem; padding: 0.3125rem; box-sizing: border-box;
-  background: var(--c-cream-light); border: 1px solid rgba(132, 63, 38, 0.45); border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(37, 40, 42, 0.15);
+  background: var(--c-cream-light); border: 1px solid color-mix(in srgb, var(--c-rust) 45%, transparent); border-radius: 50%;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--c-ink) 15%, transparent);
 }
 .category-nav__arrow:hover .icon { background: var(--c-rust); color: var(--c-cream-light); border-color: var(--c-rust); }
 .category-nav__arrow { width: 3.5rem; }
@@ -414,8 +430,8 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
   column-gap: var(--space-3);
 }
 .menu-item__name { font-weight: 600; overflow-wrap: anywhere; }
-.menu-item__dots { border-bottom: 1px dotted rgba(37, 40, 42, 0.35); min-width: 1rem; }
-.menu-item__price { font-weight: 600; color: var(--c-rust); white-space: nowrap; }
+.menu-item__dots { border-bottom: 1px dotted color-mix(in srgb, var(--c-ink) 35%, transparent); min-width: 1rem; }
+.menu-item__price { font-weight: 600; color: var(--c-rust-text); white-space: nowrap; }
 .menu-item__desc { grid-column: 1 / -1; margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--c-ink-soft); max-width: 60ch; }
 
 /* İlave seçenekler ve bölüm notu: ürünlerden ayrı, açık zeminli kutu */
@@ -444,7 +460,7 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
   display: inline-flex; align-items: center; justify-content: center;
   width: 3rem; height: 3rem; border-radius: 50%;
   background: var(--c-rust); color: var(--c-cream-light);
-  box-shadow: 0 4px 14px rgba(37, 40, 42, 0.28);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--c-ink) 28%, transparent);
   text-decoration: none;
   transition: opacity var(--ease), visibility var(--ease), background-color var(--ease), transform var(--ease);
 }

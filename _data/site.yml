@@ -6,6 +6,11 @@ logo:
   footer: { src: /assets/images/logo/kebapname-dikey-krem.svg, width: 120, height: 102 }  # dikey: simge + yazı (22)
   mark:   { src: /assets/images/logo/kebapname-simge-krem.svg, width: 72,  height: 45 }   # sadece simge (20)
 
+# Sayfa fotoğrafları (assets/images/photos/ altındaki işlenmiş kopyalar). Boşken bölüm tek sütun görünür;
+# yol yazılınca fotoğraf metnin yanına gelir (mobilde altına). Açıklaması dil dosyasında (ör. home.intro.image_alt).
+photos:
+  home_intro: null   # ör. /assets/images/photos/... — ana sayfa tanıtım bölümü
+
 # Paylaşım görseli (Open Graph): 1200×630 px JPG.
 og_image: /assets/images/og/kebapname-paylasim.jpg
 

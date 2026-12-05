@@ -42,14 +42,18 @@ Menü sayfası (`/menu/`) bir **şube seçim sayfasıdır**; her şubenin menüs
 
 | Şube | Menünün yeri (veri) | Menü sayfası | Kategori adresleri |
 |---|---|---|---|
-| Kebapname Bulvar | dosyanın en altındaki `categories:` listesi | `/menu/bulvar/` (`menu/bulvar.html`) | `/menu/bulvar/#corbalar`, `/menu/bulvar/#kebaplar` … |
-| Kebapname Terrapark | `branches:` → `terrapark:` → `categories:` listesi | `/menu/terrapark/` (`menu/terrapark.html`) | `/menu/terrapark/#corbalar`, `/menu/terrapark/#kebaplar` … |
+| Kebapname Bulvar | dosyanın en altındaki `categories:` listesi | `/bulvar/menu/` (`bulvar/menu.html`) | `/bulvar/menu/#corbalar`, `/bulvar/menu/#kebaplar` … |
+| Kebapname Terrapark | `branches:` → `terrapark:` → `categories:` listesi | `/terrapark/menu/` (`terrapark/menu.html`) | `/terrapark/menu/#corbalar`, `/terrapark/menu/#kebaplar` … |
+
+**Adres yapısı:** her şube kendi klasöründedir: `/bulvar/` şube bilgi sayfası (`bulvar/index.html`), `/bulvar/menu/` menüsü (`bulvar/menu.html`); Terrapark da aynı biçimde. Üst menüde "Şubeler" yerine iki şube öğesi (Bulvar, Terrapark) vardır; diğer menü öğeleriyle aynı görünürler ve şubeye ait sayfalarda (bilgi ve menü) o şubenin altı çizilir. `/subeler/` genel bakış sayfası olarak durur (ana sayfadaki "Şubelerimiz" butonu oraya gider).
 
 Menü sayfalarının başlığı ("Kebapname Bulvar Menüsü"), sekme başlığı ("Menü · Kebapname Bulvar"), açıklaması ve şube etiketleri `_data/branches.yml` (`name`, `short_name`, `menu_url`) ve `_data/i18n/tr.yml` (`menu:` bölümü) dosyalarından otomatik gelir.
 
 **Eski adresler:** Menüler eskiden tek sayfada sekmelerdeydi (`/menu/#bulvar`, `/menu/#terrapark`, `/menu/#kebaplar`, `/menu/#terrapark-kebaplar`). `menu/index.html` içindeki küçük bir betik bu adresleri yeni sayfalara çevirir (`#` sonrası sunucuya gitmediği için GitHub Pages bunu sunucuda yapamaz).
 
-**Yeni bir şube eklemek:** `_data/branches.yml`'e şubeyi (`menu_url` dahil) ve `_data/menu.yml`'e `branches:` altında ayarlarını ekleyin, `menu/bulvar.html`'i kopyalayıp `branch_id`, `ref` ve `permalink` satırlarını değiştirin.
+**Yeni bir şube eklemek:** `_data/branches.yml`'e şubeyi (`menu_url` dahil) ve `_data/menu.yml`'e `branches:` altında ayarlarını ekleyin, `bulvar/` klasörünü kopyalayıp iki dosyadaki `branch_id`, `ref`, `section`, `permalink` satırlarını değiştirin, `_data/nav.yml`'e şube öğesini ekleyin.
+
+**Eski adreslerden yönlendirme:** `jekyll-redirect-from` eklentisi (GitHub Pages destekler) kullanılır: sayfanın üstüne `redirect_from: /eski/adres/` yazınca eski adreste yeni sayfaya götüren küçük bir sayfa oluşur. Şu an `/subeler/bulvar/` → `/bulvar/`, `/menu/bulvar/` → `/bulvar/menu/` (Terrapark da aynı). Eski tek sayfalık menünün `#bulvar`, `#terrapark` ve `#kategori` adresleri `menu/index.html` içindeki betikle yönlenir.
 
 İki listenin biçimi aynıdır. Her kategoride `items` (ürünler), isteğe bağlı `extras` (ilaveler, ör. Kaşar) ve `note` (bölüm notu) bulunur. Her ürünün değişmeyen bir `id`'si vardır (ör. `adana-kebap`).
 
@@ -91,6 +95,19 @@ branches:
 **Yazım kuralları (iki şubede aynı):** menü metni orijinal menüden aynen alınır. Ürün adları başlık biçimindedir (Kaşarlı Pide); Adana, Urfa gibi özel isimler büyük harfle ve ek alırken kesme işaretiyle yazılır (Adana'dan); gramaj "gr" ile yazılır; ilave adı "Kaşar"dır.
 
 **İngilizce eklemek:** her `name`, `description` ve `note` satırındaki `en: null` yerine çeviriyi yazın (ör. `en: "Lentil soup"`), iki şubenin listesinde de. İngilizce sayfada açıklaması veya notu çevrilmemiş satırlar gizlenir (Türkçe gösterilmez); adı çevrilmemiş ürünlerde Türkçe ad gösterilir. Menünün İngilizce sayfası, çeviri tamamlanınca README'deki "İngilizce sayfa nasıl eklenir?" adımlarıyla açılır.
+
+## Ana sayfa metinleri
+
+Ana sayfadaki metinler `_data/i18n/tr.yml` → `home:` bölümündedir (İngilizcesi `en.yml`'de aynı anahtarlarla):
+
+| Alan | Nerede görünür |
+|---|---|
+| `home.slogan` | Banner başlığı (sayfanın tek h1'i) |
+| `home.lead` | Banner'daki karşılama cümlesi; ayrıca ana sayfanın arama ve paylaşım açıklaması |
+| `home.intro.title`, `home.intro.text` | Tanıtım bölümü |
+| `home.values.title`, `home.values.items` | "Bizi biz yapan değerler" bölümü; `items` listesine öğe ekleyip çıkarabilirsiniz (her öğe `title` + `text`) |
+
+**Tanıtım bölümüne fotoğraf eklemek:** fotoğrafın işlenmiş kopyasını `assets/images/photos/` altına koyun, yolunu `_data/site.yml` → `photos.home_intro` satırına yazın ve açıklamasını `tr.yml` → `home.intro.image_alt` satırına girin. Bölüm kendiliğinden iki sütuna geçer (masaüstünde metin solda, fotoğraf sağda; mobilde fotoğraf metnin altında). Satır boş kalırsa bölüm tek sütun ve ortalanmış görünür. Değerler bölümündeki elmas işaretleri süstür (CSS), metne yazılmaz.
 
 ## Sayfa açıklaması (arama motorları için)
 
@@ -140,7 +157,8 @@ Diğer sayfalar için de aynı yolu izleyin. İngilizce adresler `_data/nav.yml`
 | Türkçe dosya | `ref` | İngilizce dosya | `permalink` |
 |---|---|---|---|
 | `subeler/index.html` | `branches` | `en/branches/index.html` | `/en/branches/` |
-| `subeler/bulvar.html` | `branch-bulvar` | `en/branches/bulvar.html` | `/en/branches/bulvar/` (ayrıca `section: branches`, `branch_id: bulvar`) |
+| `bulvar/index.html` | `branch-bulvar` | `en/bulvar/index.html` | `/en/bulvar/` (ayrıca `branch_id: bulvar`) |
+| `bulvar/menu.html` | `menu-bulvar` | `en/bulvar/menu.html` | `/en/bulvar/menu/` (ayrıca `section: branch-bulvar`, `menu_page: true`, `branch_id: bulvar`) |
 | `menu/index.html` | `menu` | `en/menu/index.html` | `/en/menu/` |
 | `hakkinda/index.html` | `about` | `en/about/index.html` | `/en/about/` |
 | `iletisim/index.html` | `contact` | `en/contact/index.html` | `/en/contact/` |

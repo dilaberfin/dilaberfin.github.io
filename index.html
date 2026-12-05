@@ -3,7 +3,6 @@ layout: default
 title: Ana Sayfa
 ref: home
 lang: tr
-description: "[Site açıklaması (arama motorları için) buraya gelecek]"
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
 
@@ -15,8 +14,8 @@ description: "[Site açıklaması (arama motorları için) buraya gelecek]"
     <img class="banner__mark" src="{{ mark.src | relative_url }}" alt="" width="{{ mark.width }}" height="{{ mark.height }}">
     {%- endif %}
     <p class="eyebrow">Kebapname Bulvar · Kebapname Terrapark</p>
-    <h1 id="banner-title" class="banner__title"><span class="placeholder">[Slogan buraya gelecek]</span></h1>
-    <p class="banner__lead"><span class="placeholder">[Kısa karşılama cümlesi buraya gelecek]</span></p>
+    <h1 id="banner-title" class="banner__title">{{ t.home.slogan }}</h1>
+    <p class="banner__lead">{{ t.home.lead }}</p>
     <ul class="button-row">
       <li><a class="btn btn--light" href="{{ '/menu/' | relative_url }}">Menüyü Gör</a></li>
       <li><a class="btn btn--ghost-light" href="{{ '/subeler/' | relative_url }}">Şubelerimiz</a></li>
@@ -24,23 +23,36 @@ description: "[Site açıklaması (arama motorları için) buraya gelecek]"
   </div>
 </section>
 
+{%- comment -%}
+  Tanıtım: metin dil dosyasında (home.intro). Fotoğraf _data/site.yml → photos.home_intro ile eklenir;
+  eklenince bölüm iki sütuna (metin + fotoğraf) geçer, mobilde fotoğraf metnin altına iner.
+{%- endcomment %}
+{%- assign intro_photo = site.data.site.photos.home_intro %}
 <section class="section section--intro" aria-labelledby="intro-title">
-  <div class="container container--narrow text-center">
-    <div class="ornament" aria-hidden="true"></div>
-    <h2 id="intro-title"><span class="placeholder">[Tanıtım başlığı buraya gelecek]</span></h2>
-    <p><span class="placeholder">[Kebapname tanıtım metni buraya gelecek. Birkaç cümlelik, sıcak ve kısa bir giriş paragrafı.]</span></p>
+  <div class="container media-split{% if intro_photo %} media-split--with-media{% else %} container--narrow text-center{% endif %}">
+    <div class="media-split__text">
+      <div class="ornament" aria-hidden="true"></div>
+      <h2 id="intro-title">{{ t.home.intro.title }}</h2>
+      <p class="intro-text">{{ t.home.intro.text }}</p>
+    </div>
+    {%- if intro_photo %}
+    <figure class="media-split__media">
+      <img src="{{ intro_photo | relative_url }}" alt="{{ t.home.intro.image_alt }}" loading="lazy">
+    </figure>
+    {%- endif %}
   </div>
 </section>
 
-<section class="section section--alt" aria-labelledby="highlights-title">
+{%- comment -%} Değerler: liste dil dosyasında (home.values.items); öğe sayısı değişebilir. Elmas işareti süstür (CSS, ekran okuyucudan gizli). {%- endcomment %}
+<section class="section section--alt" aria-labelledby="values-title">
   <div class="container">
-    <h2 id="highlights-title" class="section__title text-center"><span class="placeholder">[Öne çıkanlar başlığı buraya gelecek]</span></h2>
-    <ul class="grid grid--3 feature-list">
-      {%- for i in (1..3) %}
+    <h2 id="values-title" class="section__title text-center">{{ t.home.values.title }}</h2>
+    <ul class="grid grid--3 feature-list" role="list">
+      {%- for v in t.home.values.items %}
       <li class="feature">
         <span class="feature__mark" aria-hidden="true"></span>
-        <h3 class="feature__title"><span class="placeholder">[Öne çıkan özellik {{ i }} başlığı]</span></h3>
-        <p><span class="placeholder">[Öne çıkan özellik {{ i }} metni buraya gelecek]</span></p>
+        <h3 class="feature__title">{{ v.title }}</h3>
+        <p>{{ v.text }}</p>
       </li>
       {%- endfor %}
     </ul>

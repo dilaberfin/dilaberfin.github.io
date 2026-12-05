@@ -19,6 +19,8 @@ GitHub Pages'te `dilaberfin.github.io` reposundan yayınlanır. Başlangıç nok
 - Şablonlarda (`_includes/`, `_layouts/`) sabit metin yazılmaz; tüm metinler `_data/i18n/<dil>.yml` dosyasından gelir. Sayfa gövdeleri her dilin kendi sayfa dosyasındadır.
 - SEO: `head.html` her sayfaya açıklama (`description` → `intro` → `meta.default_description`), Open Graph etiketleri ve iki dil varsa `hreflang` + `x-default` ekler. Paylaşım görseli ve favicon yolları `_data/site.yml` içinde (README'de tablo). `noindex: true` olan sayfada canonical yazılmaz (404). `sitemap.xml` `jekyll-sitemap` ile üretilir, `robots.txt` repo kökünde.
 - Menüde `aria-current="page"` tam o sayfa, `aria-current="true"` o bölümün alt sayfası (front matter'da `section:`).
+- Üst menü (`_data/nav.yml`): Ana Sayfa, Bulvar, Terrapark (şube öğeleri diğerleriyle aynı görünür; metin `branches.yml` → `short_name`), Menü, Hakkında, İletişim. "Şubeler" menüde yok; `/subeler/` genel bakış sayfası olarak duruyor.
+- Eski adresler için `jekyll-redirect-from` (`redirect_from:` front matter).
 - Fontlar siteye gömülü: `assets/fonts/`. Dış font isteği yok. Montserrat ve EB Garamond değişken (variable) `woff2` dosyaları Fontsource'tan (`@fontsource-variable/*@5.3.0`) alındı, lisans SIL OFL 1.1 (her klasörde `OFL.txt`). Her font için iki dosya var: `latin` (ç, ö, ü, ı) ve `latin-ext` (ğ, ş, İ, ₺). `@font-face` tanımları `unicode-range` ile `main.css` başında.
 - Sabon gelince: web lisanslı `woff2` dosyasını `assets/fonts/sabon/` altına koy ve `main.css`'in font bölümüne `font-family: "Sabon"` için `@font-face` ekle. `--font-serif` zaten önce Sabon'u dener; EB Garamond dosyaları o zaman silinebilir.
 
@@ -27,9 +29,9 @@ GitHub Pages'te `dilaberfin.github.io` reposundan yayınlanır. Başlangıç nok
 |---|---|---|
 | Ana sayfa | `index.html` | `/` |
 | Şubeler | `subeler/index.html` | `/subeler/` |
-| Şube detay | `subeler/bulvar.html`, `subeler/terrapark.html` | `/subeler/bulvar/`, `/subeler/terrapark/` |
+| Şube bilgi sayfası | `bulvar/index.html`, `terrapark/index.html` | `/bulvar/`, `/terrapark/` (eski `/subeler/bulvar/` yönlenir) |
 | Menü (şube seçimi) | `menu/index.html` | `/menu/` (eski `#bulvar`, `#terrapark`, `#kategori` adreslerini yeni sayfalara yönlendirir) |
-| Şube menüsü | `menu/bulvar.html`, `menu/terrapark.html` (gövde: `_includes/menu-page.html`) | `/menu/bulvar/`, `/menu/terrapark/` |
+| Şube menüsü | `bulvar/menu.html`, `terrapark/menu.html` (gövde: `_includes/menu-page.html`) | `/bulvar/menu/`, `/terrapark/menu/` (eski `/menu/bulvar/` yönlenir) |
 | Hakkında | `hakkinda/index.html` | `/hakkinda/` |
 | İletişim | `iletisim/index.html` | `/iletisim/` |
 | 404 | `404.html` | — |
@@ -49,16 +51,17 @@ Logo dosyaları `assets/images/logo/`, yolları `_data/site.yml` → `logo.heade
 
 ### Menü verisi
 `_data/menu.yml`. **Bulvar:** dosyanın sonundaki ortak `categories` listesi. **Terrapark:** `branches.terrapark.categories` (kendi tam listesi; menüsü Bulvar'dan çok farklı: Tavalar bölümü, 32 ürün farkı, farklı sıra). Şablon şubenin kendi listesi varsa onu, yoksa ortak listeyi kullanır (`_includes/menu-list.html` + `menu-item.html`). Biçim: her ürünün sabit `id`'si, `name`/`description`/`note` için `tr` ve `en`, `price` sayı (TL); ilaveler `extras`, bölüm notu `note`. Ek şube ayarları: `ready` (false → yer tutucu), `unavailable: [id]`, `prices: { id: fiyat }`. İki şubede ortak ürünler iki listede ayrı durur; ortak değişiklik iki yerde yapılır.
-Menü sayfaları ayrıdır (yanlış şube riskine karşı): menü sayfasında diğer şubenin menüsüne doğrudan bağlantı konmaz; geçiş sadece `/menu/` şube seçim sayfasından. Şube menü sayfalarında `section: menu` + `branch_id`; başlık bandı (geri bağlantısı, şube etiketi, "Kebapname Bulvar Menüsü" h1) `_layouts/page.html`, sekme başlığı/açıklama `head.html`. Başlık sırası: h1 şube menüsü → h2 kategori → h3 ilaveler.
+Menü sayfaları ayrıdır (yanlış şube riskine karşı): menü sayfasında diğer şubenin menüsüne doğrudan bağlantı konmaz; geçiş sadece `/menu/` şube seçim sayfasından. Şube menü sayfalarında `menu_page: true` + `branch_id` + `section: branch-<şube>` (üst menüde o şubenin butonu "bu bölümdesiniz" olarak dolu görünür); başlık bandı (geri bağlantısı, şube etiketi, "Kebapname Bulvar Menüsü" h1) `_layouts/page.html`, sekme başlığı/açıklama `head.html`. Başlık sırası: h1 şube menüsü → h2 kategori → h3 ilaveler.
 Menü metni kaynak PDF'ten aynen alınır; düzeltme veya uydurma (alerjen, etiket, gramaj, görsel) yapılmaz. Kullanıcının yazım kararları (iki şubede aynı): özel isimler büyük harf (Adana, Urfa) ve ekte kesme işareti (Adana'dan); "gram" yerine "gr"; Ezmeli açıklamalarında "harmanlanır." (nokta); "Kaşar Farkı" yerine "Kaşar"; "Emirdağ Pidesi"; "1,5" Karışık Izgara'ya ait. Kuzu Karski ve PDF'teki diğer noktalamalar aynen. Kaynak PDF'ler proje klasöründe ve `.gitignore`'da (`*.pdf`).
 
 ## Tasarım sistemi
 - Ton: sıcak, Anadolu esintili, gelenekten moderne; sade, şık, erişilebilir.
-- Renkler (Pantone kodlarının yaklaşık ekran karşılıkları; resmi değerler gelince güncellenecek):
-  - `--c-rust` 7599 C `#843F26`: birincil, buton ve link
-  - `--c-cream` 9225 C `#EFE3D0`: zemin
-  - `--c-ink` 426 C `#25282A`: metin, koyu bölümler
-  - `--c-gold` 874 C `#8B6F47`: sadece dekor ve büyük başlıklar (krem üstünde kontrastı ~3.5:1, normal metinde kullanılmaz)
+- Renkler: marka renkleri `KEBAPNAME-RENKLER.pdf` ("Renk Paleti V1", repoda değil) ile birebir; logolarla da uyumlu. Hepsi `assets/css/main.css` başındaki değişkenlerde, başka yerde sabit renk yazılmaz (saydam tonlar `color-mix()` ile değişkenden türetilir).
+  - `--c-rust` #B33D26 Köz Kırmızısı (7599 C): butonlar, CTA bandı, vurgu çizgileri
+  - `--c-cream` #EFE6D8 Kireçtaşı Kremi (9225 C): zemin
+  - `--c-ink` #25282A Bazalt Siyahı (426 C): metin, koyu bölümler
+  - `--c-gold` #8B6F4E Pirinç (874 C): süs, çizgi, açık zeminde odak çerçevesi (krem üstünde 3.8:1, metinde kullanılmaz)
+  - Türetilmiş (erişilebilirlik için bilerek farklı): `--c-rust-text` #9E3520 küçük metin/bağlantı/fiyat (krem üstünde 5.7:1; PDF kırmızısı 4.7:1 sınırda), `--c-rust-dark` #8F3020 üzerine gelme, `--c-gold-light` #C9AE7E koyu zeminde vurgu/odak; CTA bandında odak çerçevesi açık krem (açık altın kırmızı üstünde 2.7:1 kalıyordu).
 - Fontlar: başlıklarda Sabon (lisanslı dosya henüz yok, geçici yedek EB Garamond), gövde ve arayüzde Montserrat. `--font-serif: "Sabon", "EB Garamond", Georgia, serif;`
 - Boşluk ölçeği 4px tabanlı (`--space-*`). Kapsayıcı en fazla 1200px.
 

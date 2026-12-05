@@ -18,7 +18,12 @@
         {%- assign current = nil %}
         {%- if page.ref == item.ref %}{% assign current = "page" %}{% elsif page.section == item.ref %}{% assign current = "true" %}{% endif %}
         <li>
+          {%- if item.branch %}
+          {%- assign nb = site.data.branches | where: "id", item.branch | first %}
+          <a href="{{ href | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}><span class="visually-hidden">{{ site.title }} </span>{{ nb.short_name }}</a>
+          {%- else %}
           <a href="{{ href | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ t.nav[item.key] }}</a>
+          {%- endif %}
         </li>
         {%- endfor %}
       </ul>
