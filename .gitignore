@@ -9,8 +9,9 @@ vendor/
 # Orijinal logo arşivi (sadece yerelde; sitede assets/images/logo/ içindeki temizlenmiş kopyalar kullanılır)
 KEBAPNAME LOGOLAR-SVG/
 
-# Orijinal fotoğraflar (büyük ve üst veri içerir; sitede assets/images/photos/ altındaki işlenmiş kopyalar kullanılır)
+# Orijinal fotoğraflar (büyük ve üst veri içerir; sitede assets/images/ altındaki işlenmiş, üst verisi silinmiş kopyalar kullanılır)
 Kebapname/
+fotograflar/
 
 # Yerel ayarlar
 .claude/

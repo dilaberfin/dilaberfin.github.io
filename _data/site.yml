@@ -10,6 +10,14 @@ logo:
 # yol yazılınca fotoğraf metnin yanına gelir (mobilde altına). Açıklaması dil dosyasında (ör. home.intro.image_alt).
 photos:
   home_intro: null   # ör. /assets/images/photos/... — ana sayfa tanıtım bölümü
+  # Ana sayfa banner fotoğrafı (dekoratif). Dosyalar: <path>-<genişlik>.webp ve <path>-<jpg>.jpg (WebP desteklemeyen tarayıcılar için).
+  # Hepsi orijinalden 4:5 kırpılmış (vitray ortada), sRGB, üst verisi silinmiş kopyalar. null olursa banner'da sadece logo ve desen kalır.
+  banner:
+    path: /assets/images/banner/banner-vitray
+    widths: [800, 1200, 1600, 2000]
+    jpg: 1200
+    width: 1200    # jpg yedeğin ölçüsü; oran (4:5) yer değişimi olmasın diye img'ye yazılır
+    height: 1500
 
 # Paylaşım görseli (Open Graph): 1200×630 px JPG.
 og_image: /assets/images/og/kebapname-paylasim.jpg

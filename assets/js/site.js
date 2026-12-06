@@ -1,6 +1,6 @@
 /* Kebapname — site.js (saf JavaScript, bağımlılık yok)
    1. Mobil menü (erişilebilir açılır buton)
-   2. Kaydırınca header gölgesi
+   2. Kaydırınca header gölgesi (ana sayfada şeffaf header'ı dolu zemine geçirir)
    3. Menü sayfası kategori adresiyle açılınca başlığa hizalama
    4. Menü kategori çubuğunda görünen kategoriyi işaretleme
    5. Kategori çubuğunda kaydırma okları
@@ -19,6 +19,8 @@
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      var siteHeader = document.getElementById('site-header');
+      if (siteHeader) siteHeader.classList.toggle('is-menu-open', open); // şeffaf header (ana sayfa) menü açıkken dolu zemine geçer
       label.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
     };
 

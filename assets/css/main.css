@@ -51,6 +51,7 @@
   --c-placeholder-bg: #E6D7C0; /* görsel yer tutucu zemini */
   --c-banner-from: #2E3133; /* banner gradyanı (fotoğraf gelene kadar): koyunun açık ucu */
   --c-banner-to: #3A2219;   /* banner gradyanı: kırmızıya kayan koyu uç */
+  --c-night: color-mix(in srgb, var(--c-ink) 30%, black); /* fotoğraflı banner zemini: vitray fotoğrafının siyahına yakın, kenarlar kaynaşsın */
   --c-line: color-mix(in srgb, var(--c-ink) 15%, transparent);
 
   --font-serif: "Sabon", "EB Garamond", Georgia, "Times New Roman", serif;
@@ -147,6 +148,10 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
   transition: background-color var(--ease), box-shadow var(--ease);
 }
 .site-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25); }
+/* Ana sayfa: en üstteyken header fotoğraflı banner'ın üstünde şeffaf. Sadece JS varken (kaydırınca .is-scrolled ile dolu
+   zemine döner; JS yoksa sınıf hiç eklenmez, header dolu kalır). Mobil menü açıkken de dolu. Okunabilirlik için banner'ın
+   üst kenarında koyu geçiş var (.banner__photo::after). */
+.has-js .page-home .site-header:not(.is-scrolled):not(.is-menu-open) { background: transparent; }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--header-h); }
 
 .logo { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
@@ -292,7 +297,6 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 }
 .banner__media {
   position: absolute; inset: 0; z-index: -1;
-  /* Fotoğraf gelince: background: linear-gradient(rgba(37,40,42,.55), color-mix(in srgb, var(--c-ink) 75%, transparent)), url("../images/banner.webp") center / cover; */
   background:
     repeating-linear-gradient(45deg, transparent 0 22px, color-mix(in srgb, var(--c-gold-light) 6%, transparent) 22px 23px),
     repeating-linear-gradient(-45deg, transparent 0 22px, color-mix(in srgb, var(--c-gold-light) 6%, transparent) 22px 23px),
@@ -300,6 +304,43 @@ a:hover { color: var(--c-rust-dark); text-decoration-thickness: 2px; }
 }
 .banner__inner { display: flex; justify-content: center; }
 .banner__logo { width: clamp(11rem, 8rem + 14vw, 18rem); height: auto; }
+
+/* Fotoğraflı banner (ana sayfa). Fotoğraf 4:5 kırpım, vitray ortada; kenarları zemine (--c-night) koyu geçişle kaynaşır.
+   Header'ın arkasına uzanır (eksi üst boşluk), header şeffafken fotoğrafın üstünde durur. */
+.banner--photo {
+  display: block; min-height: 0;
+  margin-top: calc(-1 * var(--header-h));
+  padding: 0 0 var(--space-8);
+  background: var(--c-night);
+}
+.banner--photo .banner__media { display: none; } /* desen fotoğrafın kenarında yarım kalıyordu; düz zemin fotoğrafla kesintisiz kaynaşır */
+.banner__photo { position: relative; display: block; width: min(100%, 52vh); aspect-ratio: 4 / 5; margin-inline: auto; }
+.banner__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.banner__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    /* üst: header (logo, menü butonu) vitrayın üst kenarına biniyor; 320 px'te en açık pikselde bile metin 5.7:1, odak 3.3:1 */
+    linear-gradient(180deg, color-mix(in srgb, var(--c-night) 95%, transparent) 0, transparent 35%, transparent 90%, var(--c-night) 100%),
+    linear-gradient(90deg, var(--c-night) 0, transparent 10%, transparent 90%, var(--c-night) 100%);
+}
+.banner--photo .banner__inner { position: relative; margin-top: var(--space-2); } /* logo vitrayın altına binmez */
+.banner--photo .banner__logo { width: clamp(9rem, 6rem + 14vw, 13rem); }
+@media (min-width: 64em) {
+  .banner--photo { --banner-h: min(88vh, 52rem); height: var(--banner-h); padding: 0; }
+  .banner__photo { position: absolute; top: 0; right: 0; width: auto; height: 100%; margin: 0; }
+  .banner__photo::after {
+    background:
+      /* üst: menü bağlantıları fotoğrafın üstünde; 1280 px'te en açık pikselde metin 10.6:1, odak 6.2:1 */
+      linear-gradient(180deg, color-mix(in srgb, var(--c-night) 85%, transparent) 0, transparent 20%, transparent 85%, var(--c-night) 100%),
+      linear-gradient(90deg, var(--c-night) 0, transparent 30%);
+  }
+  /* Logo, fotoğrafın solunda kalan alanın ortasında (fotoğraf genişliği = yükseklik × 0.8) */
+  .banner--photo .banner__inner {
+    position: absolute; inset: 0 calc(var(--banner-h) * 0.8) 0 0; margin: 0; max-width: none;
+    display: grid; place-items: center; padding-top: var(--header-h);
+  }
+  .banner--photo .banner__logo { width: clamp(11rem, 6rem + 9vw, 17rem); }
+}
 
 /* İç sayfa başlığı */
 .page-header {

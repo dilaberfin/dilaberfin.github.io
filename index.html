@@ -6,9 +6,21 @@ lang: tr
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
 
-{%- comment -%} Banner: sadece logo (dekoratif; sitenin adı header'daki logo bağlantısında). Sayfanın h1'i tanıtım bölümünde. {%- endcomment %}
-<div class="banner">
+{%- comment -%}
+  Banner: fotoğraf + logo, ikisi de dekoratif (alt=""; sitenin adı header'daki logo bağlantısında). Sayfanın h1'i tanıtım bölümünde.
+  Masaüstünde fotoğraf sağda, logo solda; dar ekranda fotoğraf üstte, logo altında. Header ana sayfada bu banner'ın üstünde şeffaf durur.
+{%- endcomment %}
+{%- assign banner_photo = site.data.site.photos.banner %}
+<div class="banner{% if banner_photo %} banner--photo{% endif %}">
   <div class="banner__media" aria-hidden="true"></div>
+  {%- if banner_photo %}
+  <picture class="banner__photo">
+    <source type="image/webp" sizes="(min-width: 64em) min(70vh, 41.6rem), min(100vw, 52vh)"
+            srcset="{% for w in banner_photo.widths %}{{ banner_photo.path | append: '-' | append: w | append: '.webp' | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
+    <img src="{{ banner_photo.path | append: '-' | append: banner_photo.jpg | append: '.jpg' | relative_url }}" alt=""
+         width="{{ banner_photo.width }}" height="{{ banner_photo.height }}" fetchpriority="high" decoding="async">
+  </picture>
+  {%- endif %}
   {%- assign banner_logo = site.data.site.logo.banner %}
   {%- if banner_logo.src %}
   <div class="container banner__inner">

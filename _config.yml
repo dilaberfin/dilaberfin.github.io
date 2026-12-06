@@ -32,4 +32,5 @@ exclude:
   - vendor
   - "KEBAPNAME LOGOLAR-SVG"
   - Kebapname   # orijinal fotoğraflar (siteye kopyalanmaz)
+  - fotograflar # orijinal fotoğraflar (siteye kopyalanmaz; işlenmiş kopyalar assets/images/ altında)
   - "*.pdf"

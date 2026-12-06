@@ -107,6 +107,8 @@ Ana sayfadaki metinler `_data/i18n/tr.yml` → `home:` bölümündedir (İngiliz
 | `home.intro.text` | Tanıtım bölümü metni |
 | `home.values.title`, `home.values.items` | "Bizi biz yapan değerler" bölümü; `items` listesine öğe ekleyip çıkarabilirsiniz (her öğe `title` + `text`) |
 
+**Banner fotoğrafı (vitray):** ana sayfa banner'ında fotoğraf ve logo var, ikisi de dekoratif (`alt=""`). Dosyalar `assets/images/banner/banner-vitray-*.webp` (800, 1200, 1600, 2000 px genişlik) ve WebP desteklemeyen tarayıcılar için `banner-vitray-1200.jpg`; ayarları `_data/site.yml` → `photos.banner`. Hepsi orijinalden 4:5 kırpıldı (vitray ortada), sRGB'ye çevrildi ve üst verisi (EXIF, GPS, IPTC, XMP, küçük resim) silindi. Masaüstünde fotoğraf sağda, logo solda; dar ekranda fotoğraf üstte, logo altında. Ana sayfada header en üstteyken şeffaf ve fotoğrafın üstünde durur, kaydırınca ya da mobil menü açılınca dolu zemine geçer (diğer sayfalarda hep dolu). Orijinal fotoğraflar repo kökündeki `fotograflar/` klasöründe durur; bu klasör `.gitignore`'da ve Jekyll'ın `exclude` listesinde, repoya ve siteye girmez.
+
 **Tanıtım bölümüne fotoğraf eklemek:** fotoğrafın işlenmiş kopyasını `assets/images/photos/` altına koyun, yolunu `_data/site.yml` → `photos.home_intro` satırına yazın ve açıklamasını `tr.yml` → `home.intro.image_alt` satırına girin. Bölüm kendiliğinden iki sütuna geçer (masaüstünde metin solda, fotoğraf sağda; mobilde fotoğraf metnin altında). Satır boş kalırsa bölüm tek sütun ve ortalanmış görünür. Değerler bölümündeki elmas işaretleri süstür (CSS), metne yazılmaz.
 
 ## Sayfa açıklaması (arama motorları için)
