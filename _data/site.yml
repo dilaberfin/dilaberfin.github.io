@@ -1,10 +1,10 @@
 # Logo varyantları (assets/images/logo/). Header, footer ve banner koyu zeminli olduğu için krem sürümler kullanılır.
-# Bir satır boş (null) kalırsa: header'da "Kebapname" yazısı görünür, footer ve banner'da logo gösterilmez.
+# Bir satır boş (null) kalırsa: header'da "Kebapname" yazısı görünür, footer'da ve ana sayfa banner'ında logo gösterilmez.
 # width/height: logonun en-boy oranını koruyan ölçüler (piksel); görünen boyut CSS'te ayarlanır.
 logo:
   header: { src: /assets/images/logo/kebapname-yazi-krem.svg,  width: 224, height: 26 }   # yatay yazı (15)
   footer: { src: /assets/images/logo/kebapname-dikey-krem.svg, width: 120, height: 102 }  # dikey: simge + yazı (22)
-  mark:   { src: /assets/images/logo/kebapname-simge-krem.svg, width: 72,  height: 45 }   # sadece simge (20)
+  banner: { src: /assets/images/logo/kebapname-dikey-krem.svg, width: 120, height: 102 }  # ana sayfa banner'ı: dikey (22)
 
 # Sayfa fotoğrafları (assets/images/photos/ altındaki işlenmiş kopyalar). Boşken bölüm tek sütun görünür;
 # yol yazılınca fotoğraf metnin yanına gelir (mobilde altına). Açıklaması dil dosyasında (ör. home.intro.image_alt).

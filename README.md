@@ -17,7 +17,7 @@ Sitede kullanılan dosyalar ve `_data/site.yml` içindeki karşılıkları:
 |---|---|---|---|---|
 | Logo, yatay yazı (krem) | `assets/images/logo/kebapname-yazi-krem.svg` | SVG | Header (ana sayfa linki) | `logo.header` |
 | Logo, dikey: simge + yazı (krem) | `assets/images/logo/kebapname-dikey-krem.svg` | SVG | Footer (dekoratif) | `logo.footer` |
-| Logo, sadece simge (krem, altın baklava) | `assets/images/logo/kebapname-simge-krem.svg` | SVG | Ana sayfa banner'ı (dekoratif) | `logo.mark` |
+| Logo, dikey (ana sayfa) | `assets/images/logo/kebapname-dikey-krem.svg` | SVG | Ana sayfa banner'ı (dekoratif, tek öğe) | `logo.banner` |
 | Paylaşım görseli | `assets/images/og/kebapname-paylasim.jpg` | 1200×630 px | WhatsApp, Instagram, Facebook önizlemesi | `og_image` |
 | Site ikonu (modern tarayıcılar) | `assets/images/favicon/favicon.svg` | kare | Tarayıcı sekmesi | `favicon_svg` |
 | Site ikonu PNG | `assets/images/favicon/favicon-32.png`, `favicon-16.png` | 32×32, 16×16 px | Tarayıcı sekmesi | `favicon_png_32`, `favicon_png_16` |
@@ -26,7 +26,7 @@ Sitede kullanılan dosyalar ve `_data/site.yml` içindeki karşılıkları:
 
 - Header, footer ve banner koyu zeminli olduğu için logonun **krem** sürümleri kullanılır. Kırmızı yazılı sürümler koyu zeminde okunmaz (kontrast 2.5:1), sadece açık zeminde kullanın.
 - Logo SVG'leri tasarımcının dosyalarından (15, 20, 22 numaralı varyantlar) kopyalandı: boş A4 kenar boşlukları kırpıldı, program etiketleri silindi; çizimler ve renkler aynen korundu.
-- Site ikonları simgenin 07 numaralı varyantından (koyu zemin, krem simge, altın baklava) üretildi. Paylaşım görselinde 24 numaralı dikey logo kullanıldı.
+- Site ikonları 08 numaralı logonun simgesinden (krem zemin, koyu simge, altın baklava; KEBAPNAME yazısı küçük boyutta okunmadığı için alınmadı) üretildi. Paylaşım görselinde 24 numaralı dikey logo kullanıldı.
 - Orijinal logo klasörü (`KEBAPNAME LOGOLAR-SVG/`) sadece yerelde durur; `.gitignore` ve `_config.yml` ile repo ve site dışında tutulur.
 - Logoyu değiştirmek için yeni SVG'yi `assets/images/logo/` altına koyup `_data/site.yml`'deki yolu ve `width`/`height` oranını güncelleyin.
 
@@ -102,9 +102,9 @@ Ana sayfadaki metinler `_data/i18n/tr.yml` → `home:` bölümündedir (İngiliz
 
 | Alan | Nerede görünür |
 |---|---|
-| `home.slogan` | Banner başlığı (sayfanın tek h1'i) |
-| `home.lead` | Banner'daki karşılama cümlesi; ayrıca ana sayfanın arama ve paylaşım açıklaması |
-| `home.intro.title`, `home.intro.text` | Tanıtım bölümü |
+| `home.slogan` | Tanıtım bölümünün başlığı (sayfanın tek h1'i) |
+| `home.lead` | Sayfada görünmez; ana sayfanın arama motoru ve paylaşım açıklaması |
+| `home.intro.text` | Tanıtım bölümü metni |
 | `home.values.title`, `home.values.items` | "Bizi biz yapan değerler" bölümü; `items` listesine öğe ekleyip çıkarabilirsiniz (her öğe `title` + `text`) |
 
 **Tanıtım bölümüne fotoğraf eklemek:** fotoğrafın işlenmiş kopyasını `assets/images/photos/` altına koyun, yolunu `_data/site.yml` → `photos.home_intro` satırına yazın ve açıklamasını `tr.yml` → `home.intro.image_alt` satırına girin. Bölüm kendiliğinden iki sütuna geçer (masaüstünde metin solda, fotoğraf sağda; mobilde fotoğraf metnin altında). Satır boş kalırsa bölüm tek sütun ve ortalanmış görünür. Değerler bölümündeki elmas işaretleri süstür (CSS), metne yazılmaz.

@@ -36,12 +36,11 @@ missing:
   branch_heading: "[Şubeye özel başlık buraya gelecek]"
   branch_body: "[Şubenin atmosferi, oturma alanı, özellikleri gibi metinler buraya gelecek]"
 home:
-  # Ana sayfa banner'ı. slogan → sayfanın tek h1'i; lead → altındaki karşılama cümlesi,
-  # aynı zamanda ana sayfanın meta açıklaması ve paylaşım (Open Graph) açıklaması.
+  # slogan → tanıtım bölümünün başlığı (sayfanın tek h1'i). Banner'da sadece logo var.
+  # lead → sayfada görünmez; ana sayfanın arama motoru ve paylaşım (Open Graph) açıklaması.
   slogan: "Geçmişten bugüne, aynı sofrada."
   lead: "2009’dan beri bildiğimiz, sevdiğimiz ve nesiller boyu paylaştığımız lezzetleri Eskişehir’de sofralarınıza taşıyoruz."
   intro:
-    title: "Geçmişten bugüne, aynı sofrada."
     text: "Yıllardır severek yaptığımız işimizi, 2009’dan bu yana Kebapname adıyla sürdürüyoruz. Geçmişten gelen tecrübemizi bugünün sofralarına taşıyor, mutfağımızı geliştirirken bizi biz yapan değerleri koruyoruz. Eskişehir’de kurduğumuz sofralarda sevdiklerinizle geçirdiğiniz güzel anlara eşlik etmekten mutluluk duyuyoruz."
     image_alt: null   # tanıtım fotoğrafı eklenince açıklaması (bkz. _data/site.yml → photos.home_intro)
   values:

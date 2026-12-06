@@ -4,7 +4,7 @@
   Sayfa açıklaması: front matter'da `description` varsa o, yoksa sayfanın `intro` metni,
   o da yoksa dil dosyasındaki varsayılan açıklama kullanılır.
 {%- endcomment -%}
-{%- comment -%} Ana sayfada açıklama, banner'daki karşılama cümlesidir (dil dosyası: home.lead) {%- endcomment -%}
+{%- comment -%} Ana sayfanın açıklaması dil dosyasındaki home.lead cümlesidir (sayfada görünmez) {%- endcomment -%}
 {%- if page.ref == "home" %}{% assign home_desc = t.home.lead %}{% endif -%}
 {%- assign meta_desc = page.description | default: page.intro | default: home_desc | default: t.meta.default_description | strip_html | strip -%}
 {%- if page.ref == "home" %}{% assign meta_title = site.title %}{% else %}{% assign meta_title = page.title | append: " · " | append: site.title %}{% endif -%}

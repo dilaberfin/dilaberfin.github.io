@@ -6,25 +6,19 @@ lang: tr
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
 
-<section class="banner" aria-labelledby="banner-title">
+{%- comment -%} Banner: sadece logo (dekoratif; sitenin adı header'daki logo bağlantısında). Sayfanın h1'i tanıtım bölümünde. {%- endcomment %}
+<div class="banner">
   <div class="banner__media" aria-hidden="true"></div>
+  {%- assign banner_logo = site.data.site.logo.banner %}
+  {%- if banner_logo.src %}
   <div class="container banner__inner">
-    {%- assign mark = site.data.site.logo.mark %}
-    {%- if mark.src %}
-    <img class="banner__mark" src="{{ mark.src | relative_url }}" alt="" width="{{ mark.width }}" height="{{ mark.height }}">
-    {%- endif %}
-    <p class="eyebrow">Kebapname Bulvar · Kebapname Terrapark</p>
-    <h1 id="banner-title" class="banner__title">{{ t.home.slogan }}</h1>
-    <p class="banner__lead">{{ t.home.lead }}</p>
-    <ul class="button-row">
-      <li><a class="btn btn--light" href="{{ '/menu/' | relative_url }}">Menüyü Gör</a></li>
-      <li><a class="btn btn--ghost-light" href="{{ '/subeler/' | relative_url }}">Şubelerimiz</a></li>
-    </ul>
+    <img class="banner__logo" src="{{ banner_logo.src | relative_url }}" alt="" width="{{ banner_logo.width }}" height="{{ banner_logo.height }}">
   </div>
-</section>
+  {%- endif %}
+</div>
 
 {%- comment -%}
-  Tanıtım: metin dil dosyasında (home.intro). Fotoğraf _data/site.yml → photos.home_intro ile eklenir;
+  Tanıtım: slogan (sayfanın tek h1'i) ve metin dil dosyasında (home.slogan, home.intro). Fotoğraf _data/site.yml → photos.home_intro ile eklenir;
   eklenince bölüm iki sütuna (metin + fotoğraf) geçer, mobilde fotoğraf metnin altına iner.
 {%- endcomment %}
 {%- assign intro_photo = site.data.site.photos.home_intro %}
@@ -32,7 +26,7 @@ lang: tr
   <div class="container media-split{% if intro_photo %} media-split--with-media{% else %} container--narrow text-center{% endif %}">
     <div class="media-split__text">
       <div class="ornament" aria-hidden="true"></div>
-      <h2 id="intro-title">{{ t.home.intro.title }}</h2>
+      <h1 id="intro-title" class="intro-title">{{ t.home.slogan }}</h1>
       <p class="intro-text">{{ t.home.intro.text }}</p>
     </div>
     {%- if intro_photo %}
